@@ -760,8 +760,11 @@ const memeJour = (a, b) => a.getFullYear()===b.getFullYear() && a.getMonth()===b
 function liveMatch(){
   if (!LIVE || !LIVE.key) return null;
   const m = matchs.find(x => keyOf(x) === LIVE.key);
-  if (!m || (m.joue && !m.auto)) return null;
-  return (memeJour(m.dt, now) || (now >= m.dt && (now - m.dt) < 12*3600e3)) ? m : null;
+  const fini = LIVE.phase === 'Terminé';
+  if (!m || (m.joue && !fini && !m.auto)) return null;
+  // score final : affiché jusqu'au lendemain soir ; sinon jusqu'à 12 h après le coup d'envoi
+  const limite = fini ? new Date(m.dt.getFullYear(), m.dt.getMonth(), m.dt.getDate() + 1, 23, 59, 59) : new Date(+m.dt + 12*3600e3);
+  return (memeJour(m.dt, now) || (now >= m.dt && now < limite)) ? m : null;
 }
 function liveButs(){ return (Array.isArray(LIVE.buts) ? LIVE.buts : []).filter(b => b && b.n); }
 function butsHtml(){ const b = liveButs(); return b.length ? `<div class="live-buts">${b.map(x => `<span>${esc(x.n)}${x.m ? ' ' + esc(x.m) + '’' : ''}</span>`).join('')}</div>` : ''; }
