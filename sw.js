@@ -1,5 +1,5 @@
-/* Service worker PAV Futsal – version 2932547fab */
-const CACHE = 'pav-2932547fab';
+/* Service worker PAV Futsal – version f8314c5f31 */
+const CACHE = 'pav-f8314c5f31';
 const COEUR = ['/', '/index.html', '/manifest.webmanifest', '/assets/pav.png', '/icons/icon-192.png', '/icons/icon-512.png'];
 try {
 importScripts('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js', 'https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js');

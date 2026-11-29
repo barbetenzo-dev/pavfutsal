@@ -762,8 +762,8 @@ function liveMatch(){
   const m = matchs.find(x => keyOf(x) === LIVE.key);
   const fini = LIVE.phase === 'Terminé';
   if (!m || (m.joue && !fini && !m.auto)) return null;
-  // score final : affiché jusqu'au lendemain soir ; sinon jusqu'à 12 h après le coup d'envoi
-  const limite = fini ? new Date(m.dt.getFullYear(), m.dt.getMonth(), m.dt.getDate() + 1, 23, 59, 59) : new Date(+m.dt + 12*3600e3);
+  // score final : affiché jusqu'au lendemain midi ; sinon jusqu'à 12 h après le coup d'envoi
+  const limite = fini ? new Date(m.dt.getFullYear(), m.dt.getMonth(), m.dt.getDate() + 1, 12, 0, 0) : new Date(+m.dt + 12*3600e3);
   return (memeJour(m.dt, now) || (now >= m.dt && now < limite)) ? m : null;
 }
 function liveButs(){ return (Array.isArray(LIVE.buts) ? LIVE.buts : []).filter(b => b && b.n); }
