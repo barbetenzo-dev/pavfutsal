@@ -28,7 +28,76 @@
 <meta property="og:image:alt" content="L’appli du PAV est là : score en direct, notifications à chaque but, calendrier et classements sur pavfutsal.fr">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsTeam", "name": "Pont-à-Vendin Futsal", "alternateName": ["PAV Futsal", "PAV"], "sport": "Futsal", "url": "https://pavfutsal.fr/", "logo": "https://pavfutsal.fr/assets/pav.png", "image": "https://pavfutsal.fr/assets/equipe-a.jpg", "address": {"@type": "PostalAddress", "addressLocality": "Pont-à-Vendin", "postalCode": "62880", "addressRegion": "Hauts-de-France", "addressCountry": "FR"}, "memberOf": {"@type": "SportsOrganization", "name": "Ligue des Hauts-de-France de Football"}, "sameAs": ["https://www.facebook.com/profile.php?id=61572698814286", "https://www.instagram.com/pavfutsal/"], "location": {"@type": "SportsActivityLocation", "name": "Halle des Sports Séverin Blanc", "address": {"@type": "PostalAddress", "streetAddress": "Rue Arthur Thomas", "addressLocality": "Pont-à-Vendin", "postalCode": "62880", "addressCountry": "FR"}}}</script>
-<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* ===== Pronostics ===== */
+.pr-sec{padding-block:28px 8px}
+.pr-card{background:var(--surface);color:var(--fg);border-top:6px solid #7a3fd1;box-shadow:0 14px 34px rgba(0,0,0,.12);padding:20px 20px 18px;max-width:620px;margin:0 auto}
+.pr-k{display:inline-block;font:700 13px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;padding:6px 9px;border-radius:4px;background:#7a3fd1;color:#fff}
+.pr-k.l{background:#efeaf8;color:#5a2fa3;margin-left:6px}
+.pr-k.t{background:#F5B700;color:#111;margin-left:6px}
+.pr-t{font:400 30px/1.05 var(--display);text-transform:uppercase;margin:12px 0 4px}
+.pr-s{font-size:15px;line-height:1.4;color:var(--muted);margin:0}
+.pr-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:16px 0 12px}
+.pr-tm{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.pr-tm img,.pr-tm .mono{width:52px;height:52px;object-fit:contain}
+.pr-tm span.n{font:700 15px/1.1 var(--cond);letter-spacing:.04em;text-transform:uppercase;text-align:center}
+.pr-stp{display:flex;align-items:center;gap:8px}
+.pr-stp button{width:42px;height:42px;border-radius:50%;border:0;background:var(--bg);color:var(--fg);font:700 24px/1 var(--body);cursor:pointer;touch-action:manipulation}
+.pr-stp button:active{background:#e2d6f6}
+.pr-stp output{font:400 50px/1 var(--display);min-width:40px;text-align:center}
+.pr-sep{font:400 36px var(--display);color:var(--line)}
+.pr-in{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:10px;padding:13px 14px;font:500 17px var(--body);background:var(--surface);color:var(--fg)}
+.pr-in:focus{outline:none;border-color:#7a3fd1}
+.pr-err{font:600 14px/1.35 var(--body);color:#C0140D;margin:8px 0 0}
+.pr-who{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f6f1ff;color:#5a2fa3;border-radius:10px;padding:10px 14px;font:600 15px var(--body)}
+.pr-who button{border:0;background:none;color:#7a3fd1;font:700 13px var(--cond);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;padding:4px}
+.pr-btn{display:block;width:100%;margin-top:12px;border:0;border-radius:10px;background:#7a3fd1;color:#fff;padding:15px;font:700 19px var(--cond);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-align:center;text-decoration:none}
+.pr-btn[disabled]{opacity:.6}
+.pr-btn.ghost{background:var(--surface);color:#7a3fd1;border:2px solid #d9c9f5}
+.pr-note{font:500 13px/1.35 var(--body);color:var(--muted);text-align:center;margin:10px 0 0}
+.pr-mine{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f6f1ff;border:2px solid #d9c9f5;border-radius:12px;padding:12px 14px;margin-top:14px}
+.pr-mine span{font:600 15px var(--body);color:#5a2fa3}.pr-mine b{font:400 26px var(--display);color:#161212;text-transform:uppercase}
+.pr-lk{display:block;margin-left:auto;margin-top:6px;border:0;background:none;color:#7a3fd1;font:700 14px var(--cond);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;padding:4px 0}
+.pr-bars{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.pr-bar{display:grid;grid-template-columns:128px 1fr 44px;align-items:center;gap:8px;font:700 14px var(--cond);letter-spacing:.04em;text-transform:uppercase}
+.pr-bar div{height:12px;border-radius:6px;background:var(--bg);overflow:hidden}.pr-bar div i{display:block;height:100%;background:#7a3fd1}
+.pr-bar em{font-style:normal;text-align:right}
+.pr-fact{display:flex;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font:600 14px var(--body);color:var(--muted)}
+.pr-fact b{color:var(--fg)}
+.pr-me3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center}
+.pr-me3 div{background:var(--bg);border-radius:10px;padding:10px 4px}
+.pr-me3 b{display:block;font:400 26px var(--display);color:var(--fg)}.pr-me3 b.v{color:#7a3fd1}
+.pr-me3 span{font:500 12px var(--body);color:var(--muted)}
+.pr-win{margin-top:14px;background:#161212;color:#fff;border-radius:12px;padding:16px}
+.pr-win .h{font:700 14px var(--cond);letter-spacing:.12em;color:#F3AD7E}
+.pr-win .n{font:400 26px/1.15 var(--display);margin-top:6px;text-transform:uppercase}
+.pr-win .p{font:500 15px var(--body);color:#ddd;margin-top:4px}
+.pr-pts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.pr-pts span{font:700 13px var(--cond);letter-spacing:.04em;padding:5px 8px;border-radius:6px;background:#efeaf8;color:#5a2fa3}
+.pr-pts span.off{background:var(--bg);color:var(--muted);text-decoration:line-through}
+/* classement */
+.pr-cl{margin-top:28px}
+.pr-cl .pr-card{max-width:none}
+.pr-pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:8px;margin:16px 0 8px}
+.pr-pod div{text-align:center;border-radius:10px 10px 0 0;padding:10px 6px 8px;color:#fff;min-width:0}
+.pr-pod .p1{background:#7a3fd1;min-height:118px}.pr-pod .p2{background:#9b6ee0;min-height:96px}.pr-pod .p3{background:#b99ae9;min-height:82px}
+.pr-pod b{display:block;font:400 26px/1 var(--display)}.pr-pod span{display:block;font:700 15px/1.1 var(--cond);letter-spacing:.03em;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pr-pod em{display:block;font-style:normal;font:600 13px var(--body);opacity:.9;margin-top:2px}
+.pr-tbl{width:100%;border-collapse:collapse}
+.pr-tbl th{font:700 12px var(--cond);letter-spacing:.08em;color:var(--muted);text-align:left;padding:6px 4px;border-bottom:2px solid var(--fg)}
+.pr-tbl td{padding:8px 4px;border-bottom:1px solid var(--line);font:600 15px var(--body)}
+.pr-tbl .r{font:400 18px var(--display);width:34px}.pr-tbl .c{text-align:center;color:var(--muted)}.pr-tbl .p{text-align:right;font:400 19px var(--display)}
+.pr-tbl tr.me td{background:#f6f1ff;color:#5a2fa3}
+.pr-tbl tr.gap td{border:0;text-align:center;color:var(--muted)}
+.pr-bareme{margin-top:12px;font:500 13px/1.5 var(--body);color:var(--muted)}
+.pr-bareme b{color:var(--fg)}
+/* Espace dirigeants */
+.pr-adm{margin-top:18px;border-top:3px solid #7a3fd1;padding-top:12px}
+.pr-adm h4{margin:0 0 6px;font:400 22px var(--display);text-transform:uppercase}
+.pr-adm .pr-m{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}
+.pr-adm .prev{border:2px dashed #d9c9f5;border-radius:10px;padding:8px 10px;margin-top:8px;font:500 14px/1.35 var(--body)}
+.pr-adm .prev b{display:block}
+.pr-adm .pr-btn{font-size:16px;padding:12px}
+</style>
 <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
@@ -418,6 +487,7 @@ nav.menu{order:2}
   </div>
 </section>
 
+<section class="pr-sec" id="pr-home" hidden><div class="wrap"><div class="pr-card" id="pr-card" aria-live="polite"></div></div></section>
 <section class="block" id="calendrier">
   <div class="wrap">
     <div class="sec-head">
@@ -446,6 +516,7 @@ nav.menu{order:2}
       <div class="tbl-card"><h3>Interdistrict 1</h3><div class="sub">Senior B · Poule A</div><p class="prov" id="prov-id1" hidden></p><div style="overflow-x:auto"><table class="tbl" id="t-id1"><thead><tr><th>#</th><th>Équipe</th><th>J</th><th>Diff</th><th>Pts</th></tr></thead><tbody></tbody></table></div></div>
     </div>
     <div class="legend"><span><i style="background:var(--zone-up)"></i>Montée</span><span><i style="background:var(--zone-down)"></i>Relégation</span><span><i style="background:var(--rouge)"></i>Pont-à-Vendin</span><span>FG : forfait général</span></div>
+    <div class="pr-cl" id="pr-cl" hidden></div>
     <div class="journees" id="journees-r2">
       <div class="jr-head"><div><div class="eyebrow">Régional 2</div><h3>Les matchs de la poule</h3></div>
         <div class="jr-nav"><button type="button" id="jr-prev" aria-label="Journée précédente">‹</button><output id="jr-num" aria-live="polite">J6</output><button type="button" id="jr-next" aria-label="Journée suivante">›</button></div></div>
@@ -1140,6 +1211,188 @@ function initLive(pin, joueurs){
     bNot.disabled = false;
   });
   majNotif();
+})();
+</script>
+<script>
+/* ===== PRONOSTICS ===== */
+(function(){
+  if (typeof apiOk !== 'function' || !apiOk()) return;
+  const $p = s => document.querySelector(s);
+  const isApp = document.documentElement.classList.contains('app');
+  let test = false, id = '', nomLocal = '';
+  try {
+    const q = new URLSearchParams(location.search);
+    if (q.get('pronos') === 'test') { localStorage.setItem('pav-prono-test', '1'); history.replaceState(null, '', location.pathname + location.hash); }
+    if (q.get('pronos') === 'off') { localStorage.removeItem('pav-prono-test'); history.replaceState(null, '', location.pathname + location.hash); }
+    test = localStorage.getItem('pav-prono-test') === '1';
+    id = localStorage.getItem('pav-pid') || '';
+    if (!id) { id = Array.from(crypto.getRandomValues(new Uint8Array(14)), b => (b % 36).toString(36)).join(''); localStorage.setItem('pav-pid', id); }
+    nomLocal = localStorage.getItem('pav-pnom') || '';
+  } catch (e) {}
+  window.pronoTest = on => { try { on ? localStorage.setItem('pav-prono-test', '1') : localStorage.removeItem('pav-prono-test'); } catch (e) {} location.reload(); };
+  window.pronoTestActif = () => test;
+  const RE_NOM = /^[\p{L}][\p{L} .'-]{1,23}$/u;
+  const cible = () => {
+    const lm = (typeof liveMatch === 'function') ? liveMatch() : null;
+    if (lm && lm.eq === 'A' && lm.h) return lm;
+    return matchs.filter(m => m.eq === 'A' && !m.joue && !m.st && m.h && m.comp !== 'Tournoi' && m.dt > new Date(Date.now() - 3 * 3600e3)).sort((a, b) => a.dt - b.dt)[0] || null;
+  };
+  const M = cible(); if (!M) return;
+  const KEY = keyOf(M), D = M.lieu === 'D';
+  const advCourt = M.adv.replace(/ (Futsal|FC|ES|US|ASC|C\.|A\.|S'Point BO)\b.*$/i, '') || M.adv;
+  const aff = D ? `PAV – ${advCourt}` : `${advCourt} – PAV`;
+  const hTxt = h => h.replace(':00', 'h').replace(':', 'h');
+  const quand = `${JOURS[M.dt.getDay()]} ${M.dt.getDate()} ${MOIS[M.dt.getMonth()]} · ${hTxt(M.h)}`;
+  const scoreTxt = (p, a) => D ? `PAV ${p} – ${a} ${advCourt}` : `${advCourt} ${a} – ${p} PAV`;
+  const logo = n => { const s = logoSrc(n); return s ? `<img src="${s}" alt="">` : `<span class="mono">${initiales(n)}</span>`; };
+  let S = null, edit = false, err = '', saisie = { pav: 1, adv: 0 };
+  const api = async q => { const r = await fetch(LIVE_API + '?' + new URLSearchParams(q) + '&t=' + Date.now(), { cache: 'no-store' }); return r.json(); };
+  const tags = () => `<span class="pr-k">🔮 Pronostics</span><span class="pr-k l">Pour le fun</span>${test ? '<span class="pr-k t">Mode test</span>' : ''}`;
+
+  function form(){
+    const nom = (S && S.nomConnu) || nomLocal;
+    const tmP = `<div class="pr-tm">${logo('Pont-à-Vendin')}<span class="n">PAV A</span><div class="pr-stp"><button type="button" data-t="pav" data-d="-1" aria-label="Un but de moins pour le PAV">−</button><output id="pr-pav">${saisie.pav}</output><button type="button" data-t="pav" data-d="1" aria-label="Un but de plus pour le PAV">+</button></div></div>`;
+    const tmA = `<div class="pr-tm">${logo(M.adv)}<span class="n">${esc(advCourt)}</span><div class="pr-stp"><button type="button" data-t="adv" data-d="-1" aria-label="Un but de moins pour ${esc(advCourt)}">−</button><output id="pr-adv">${saisie.adv}</output><button type="button" data-t="adv" data-d="1" aria-label="Un but de plus pour ${esc(advCourt)}">+</button></div></div>`;
+    const moi = S && S.moi && S.moi.pts != null && (S.moi.pts > 0 || S.moi.r) && S.annonceFaite ? ` · ${S.moi.pts} pts` : '';
+    return `${tags()}<div class="pr-t">Ton score pour<br>${esc(aff)} ?</div><p class="pr-s">${esc(quand)} · modifiable jusqu'au coup d'envoi</p>
+      <div class="pr-score">${D ? tmP + '<div class="pr-sep">–</div>' + tmA : tmA + '<div class="pr-sep">–</div>' + tmP}</div>
+      ${nom && !err.startsWith('nom') ? `<div class="pr-who"><span>Tu joues en tant que ${esc(nom)}${moi}</span><button type="button" id="pr-chg">Changer</button></div>` : `<input class="pr-in" id="pr-nom" maxlength="24" autocomplete="given-name" placeholder="Ton prénom + initiale (ex. Julien D.)" value="${esc(nom)}">`}
+      ${err ? `<p class="pr-err">${err}</p>` : ''}
+      <button type="button" class="pr-btn" id="pr-ok">Valider mon prono</button>`;
+  }
+  function tendances(){
+    if (!S) return '';
+    return `<div class="pr-bars"><div class="pr-bar"><span>Victoire PAV</span><div><i style="width:${S.pv}%"></i></div><em>${S.pv} %</em></div><div class="pr-bar"><span>Nul</span><div><i style="width:${S.pn}%"></i></div><em>${S.pn} %</em></div><div class="pr-bar"><span>Victoire ${esc(advCourt)}</span><div><i style="width:${S.pd}%"></i></div><em>${S.pd} %</em></div></div>
+      ${S.top ? `<div class="pr-fact"><span>Score le plus joué</span><b>${(() => { const [p, a] = S.top.split('-'); return D ? `${p} – ${a}` : `${a} – ${p}`; })()}</b></div>` : ''}`;
+  }
+  function moi3(){
+    if (!S || !S.moi || !S.cm) return '';
+    return `<div class="pr-me3"><div><b class="v">${S.moi.r}<small style="font-size:.55em">${S.moi.r === 1 ? 'ER' : 'E'}</small></b><span>ta place</span></div><div><b>${S.moi.pts}</b><span>points</span></div><div><b>${S.moi.ex}</b><span>score${S.moi.ex > 1 ? 's' : ''} exact${S.moi.ex > 1 ? 's' : ''}</span></div></div>`;
+  }
+  const lienCl = '<button type="button" class="pr-btn ghost" id="pr-vcl">🏆 Voir le classement des pronos</button>';
+  function render(){
+    const c = $p('#pr-card'); if (!c) return;
+    if (!isApp && !test) {
+      c.innerHTML = `<span class="pr-k">🔮 Pronostics</span><span class="pr-k l">Pour le fun</span><div class="pr-t">Les pronos se jouent<br>dans l'appli !</div><p class="pr-s">Installe l'appli du club (gratuit, 30 secondes) pour pronostiquer chaque match du PAV A et grimper au classement.</p><button type="button" class="pr-btn" id="pr-inst">📲 Installer l'appli</button><p class="pr-note">iPhone : Partager › Sur l'écran d'accueil</p>`;
+      const b = $p('#pr-inst'); if (b) b.onclick = () => { const x = document.getElementById('app-install'); if (x && !x.hidden) x.click(); else window.scrollTo({ top: 0, behavior: 'smooth' }); };
+      return;
+    }
+    if (!S) { c.innerHTML = `${tags()}<p class="pr-s" style="margin-top:12px">Chargement…</p>`; return; }
+    if (S.annonce) {
+      const g = S.annonce.gagnants || [], sc = scoreTxt(S.annonce.pav, S.annonce.adv);
+      const p = S.mesPoints;
+      c.innerHTML = `<span class="pr-k">🔮 Pronostics</span><span class="pr-k l">Résultat</span>${test ? '<span class="pr-k t">Mode test</span>' : ''}<div class="pr-t">${esc(sc)}</div>
+        ${g.length ? `<div class="pr-win"><div class="h">🎯 Score exact</div><div class="n">${g.map(esc).join(' · ')}</div><div class="p">${g.length > 1 ? 'avaient' : 'avait'} vu juste, bravo !</div></div>` : `<div class="pr-win"><div class="h">🎯 Score exact</div><div class="n">Personne cette fois</div><div class="p">Revanche au prochain match 😉</div></div>`}
+        ${S.mien ? `<div class="pr-mine"><span>Ton prono</span><b>${esc(scoreTxt(S.mien.pav, S.mien.adv))}${p && p.exact ? ' ✓' : ''}</b></div>
+          ${p ? `<div class="pr-fact" style="border:0;padding-top:4px"><span>Tes points sur ce match</span><b style="font:400 24px var(--display);color:#7a3fd1">+${p.pts}</b></div>
+          <div class="pr-pts"><span class="${p.br ? '' : 'off'}">Bon résultat${p.br ? ' +2' : ''}</span><span class="${p.ecart ? '' : 'off'}">Bon écart${p.ecart ? ' +1' : ''}</span><span class="${p.bp ? '' : 'off'}">Buts PAV${p.bp ? ' +1' : ''}</span><span class="${p.ba ? '' : 'off'}">Buts ${esc(advCourt)}${p.ba ? ' +1' : ''}</span></div>` : ''}` : '<p class="pr-s" style="margin-top:12px">Tu n’avais pas pronostiqué ce match.</p>'}
+        ${moi3()}${lienCl}`;
+    } else if (!S.ouvert) {
+      c.innerHTML = `${tags()}<div class="pr-t">Pronos fermés</div><p class="pr-s">${esc(aff)} · les gagnants seront annoncés après le match 🔔</p>
+        ${S.mien ? `<div class="pr-mine"><span>Ton prono</span><b>${esc(scoreTxt(S.mien.pav, S.mien.adv))}</b></div>` : '<p class="pr-s" style="margin-top:12px">Tu n’as pas pronostiqué ce match.</p>'}${tendances()}${moi3()}${lienCl}`;
+    } else if (S.mien && !edit) {
+      c.innerHTML = `${tags()}<div class="pr-t">C'est noté, ${esc((S.mien.nom || '').split(' ')[0])} !</div>
+        <div class="pr-mine"><span>Ton prono</span><b>${esc(scoreTxt(S.mien.pav, S.mien.adv))}</b></div><button type="button" class="pr-lk" id="pr-mod">Modifier ›</button>
+        ${tendances()}${moi3()}${lienCl}<p class="pr-note">Fermeture des pronos au coup d'envoi (${esc(hTxt(M.h))})</p>`;
+    } else {
+      c.innerHTML = form();
+    }
+    c.querySelectorAll('.pr-stp button').forEach(b => b.onclick = () => { const t = b.dataset.t; saisie[t] = Math.max(0, Math.min(30, saisie[t] + Number(b.dataset.d))); $p('#pr-' + t).textContent = saisie[t]; });
+    const ok = $p('#pr-ok'); if (ok) ok.onclick = valider;
+    const chg = $p('#pr-chg'); if (chg) chg.onclick = () => { err = 'nom'; const n = (S && S.nomConnu) || nomLocal; render(); err = ''; const i = $p('#pr-nom'); if (i) { i.value = n; i.focus(); } const e = c.querySelector('.pr-err'); if (e) e.remove(); };
+    const mod = $p('#pr-mod'); if (mod) mod.onclick = () => { edit = true; saisie = { pav: S.mien.pav, adv: S.mien.adv }; render(); };
+    const vcl = $p('#pr-vcl'); if (vcl) vcl.onclick = () => { location.hash = '#classements'; setTimeout(() => { const x = $p('#pr-cl'); if (x) x.scrollIntoView({ block: 'start' }); }, 350); };
+  }
+  async function valider(){
+    const champ = $p('#pr-nom');
+    const nom = (champ ? champ.value : ((S && S.nomConnu) || nomLocal)).replace(/\s+/g, ' ').trim();
+    if (!RE_NOM.test(nom)) { err = 'Écris ton prénom suivi de l’initiale de ton nom, par ex. « Julien D. »'; render(); err = ''; return; }
+    const b = $p('#pr-ok'); b.disabled = true; b.textContent = 'Envoi…';
+    try {
+      const r = await fetch(LIVE_API, { method: 'POST', body: JSON.stringify({ action: 'prono', key: KEY, id, nom, pav: saisie.pav, adv: saisie.adv, test }) });
+      const j = await r.json();
+      if (j.ok) { S = j; edit = false; nomLocal = nom; try { localStorage.setItem('pav-pnom', nom); } catch (e) {} render(); chargerCl(); return; }
+      err = j.error === 'nom_pris' ? `« ${esc(nom)} » est déjà pris. Ajoute une lettre, par ex. « ${esc(nom.replace(/\.?$/, ''))}${nom.endsWith('.') ? '' : ''}o. »` : j.error === 'nom' ? 'Ce nom n’est pas accepté. Écris ton prénom + l’initiale de ton nom.' : j.error === 'ferme' ? 'Les pronos sont fermés pour ce match.' : 'Ça n’a pas marché, réessaie dans un instant.';
+      if (j.error === 'nom_pris' || j.error === 'nom') { nomLocal = ''; if (S) S.nomConnu = ''; }
+      if (j.error === 'ferme') { await charger(); }
+    } catch (e) { err = 'Pas de connexion. Réessaie dans un instant.'; }
+    render(); err = '';
+    const i = $p('#pr-nom'); if (i && !i.value) i.value = nom;
+  }
+  async function charger(){
+    try {
+      const j = await api({ prono: KEY, id, test: test ? '1' : '0' });
+      if (!j || !j.ok) return;
+      const visible = j.mode === 'on' || test;
+      $p('#pr-home').hidden = !visible;
+      if (!visible) return;
+      S = j; S.annonceFaite = !!j.annonce;
+      if (S.mien) saisie = { pav: S.mien.pav, adv: S.mien.adv };
+      if (S.nomConnu && !nomLocal) { nomLocal = S.nomConnu; try { localStorage.setItem('pav-pnom', nomLocal); } catch (e) {} }
+      render(); chargerCl();
+    } catch (e) {}
+  }
+  async function chargerCl(){
+    const box = $p('#pr-cl'); if (!box) return;
+    try {
+      const j = await api({ classement: '1', id, test: test ? '1' : '0' });
+      if (!j || !j.ok) return;
+      box.hidden = false;
+      const top = j.top || [], pod = top.slice(0, 3), reste = top.slice(3, 10);
+      const moiDans = top.slice(0, 10).some(x => x.moi);
+      const pd = (x, c) => x ? `<div class="${c}"><b>${x.r}</b><span>${esc(x.nom)}</span><em>${x.pts} pts</em></div>` : `<div class="${c}" style="opacity:.35"><b>–</b><span>&nbsp;</span><em>&nbsp;</em></div>`;
+      box.innerHTML = `<div class="pr-card"><span class="pr-k">🔮 Pronostics · saison 2026-27</span>${test ? '<span class="pr-k t">Mode test</span>' : ''}
+        <div class="pr-t">Classement des pronos</div><p class="pr-s">${j.matchs ? `Après ${j.matchs} match${j.matchs > 1 ? 's' : ''} · ` : 'Premier classement après le prochain match · '}${j.n} joueur${j.n > 1 ? 's' : ''}</p>
+        ${j.matchs ? `<div class="pr-pod">${pd(pod[1], 'p2')}${pd(pod[0], 'p1')}${pd(pod[2], 'p3')}</div>
+        ${reste.length || (j.moi && !moiDans) ? `<table class="pr-tbl"><thead><tr><th>#</th><th>Joueur</th><th class="c">🎯</th><th style="text-align:right">Pts</th></tr></thead><tbody>
+        ${reste.map(x => `<tr class="${x.moi ? 'me' : ''}"><td class="r">${x.r}</td><td>${esc(x.nom)}${x.moi ? ' (toi)' : ''}</td><td class="c">${x.ex}</td><td class="p">${x.pts}</td></tr>`).join('')}
+        ${j.moi && !moiDans ? `<tr class="gap"><td colspan="4">···</td></tr><tr class="me"><td class="r">${j.moi.r}</td><td>${esc(j.moi.nom)} (toi)</td><td class="c">${j.moi.ex}</td><td class="p">${j.moi.pts}</td></tr>` : ''}
+        </tbody></table>` : ''}` : ''}
+        <p class="pr-bareme"><b>Barème</b> · Score exact <b>5</b> · Bon résultat <b>2</b> · Bon écart <b>+1</b> · Buts exacts <b>+1</b> par équipe · 🎯 = scores exacts</p></div>`;
+    } catch (e) {}
+  }
+  render(); charger();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !edit) charger(); });
+
+  /* ----- Espace dirigeants ----- */
+  if (typeof initLive === 'function') {
+    const base = initLive;
+    initLive = function(pin, joueurs){
+      base(pin, joueurs);
+      const pan = document.querySelector('.live-panel'); if (!pan || pan.querySelector('.pr-adm')) return;
+      const box = document.createElement('div'); box.className = 'pr-adm'; pan.appendChild(box);
+      const go = async (corps) => { box.querySelectorAll('button').forEach(b => b.disabled = true); try { const r = await fetch(LIVE_API, { method: 'POST', body: JSON.stringify(Object.assign({ pin }, corps)) }); return await r.json(); } catch (e) { return { ok: false }; } };
+      const draw = e => {
+        if (!e || !e.ok) { box.innerHTML = '<h4>🔮 Pronos</h4><p class="pr-s">Impossible de charger les pronos.</p>'; return; }
+        let h = `<h4>🔮 Pronos</h4>`;
+        if (e.mode !== 'on') {
+          h += `<p class="pr-s"><b>Jeu caché</b> : les supporters ne le voient pas. ${e.tests} prono${e.tests > 1 ? 's' : ''} de test.</p>
+            <button type="button" class="pr-btn ghost" id="pa-test">${test ? 'Désactiver le mode test sur ce téléphone' : 'Afficher le jeu sur ce téléphone (test)'}</button>
+            <div class="prev"><b>Notif de lancement</b>${esc(e.lancement.titre)}<br>${esc(e.lancement.texte)}</div>
+            <button type="button" class="pr-btn" id="pa-lancer">🚀 Lancer le jeu + envoyer la notif</button>
+            <p class="pr-note">Les pronos de test sont effacés au lancement.</p>`;
+        } else {
+          h += `<p class="pr-s">Jeu en ligne · ${e.joueurs} joueur${e.joueurs > 1 ? 's' : ''}</p>`;
+        }
+        (e.matchs || []).forEach(m => {
+          h += `<div class="pr-m"><b>${esc(m.lieu === 'D' ? 'PAV – ' + m.adv : m.adv + ' – PAV')}</b> · ${m.n} prono${m.n > 1 ? 's' : ''}${m.ouvert ? ' · ouvert' : ''}`;
+          if (m.annonce) h += `<p class="pr-s">✅ Annoncé · ${m.annonce.gagnants.length ? 'gagnant(s) : ' + m.annonce.gagnants.map(esc).join(', ') : 'aucun score exact'}</p>`;
+          else if (m.final) h += `<p class="pr-s">Score final ${m.lieu === 'D' ? m.final.pav + '-' + m.final.adv : m.final.adv + '-' + m.final.pav} · ${m.gagnants.length ? '🎯 ' + m.gagnants.map(esc).join(', ') : 'aucun score exact'}</p>
+            <div class="prev"><b>Aperçu de la notif</b>${esc(m.notif.titre)}<br>${esc(m.notif.texte)}</div>
+            <button type="button" class="pr-btn" data-ann="${esc(m.key)}">📣 Annoncer le résultat des pronos</button>
+            <button type="button" class="pr-btn ghost" data-sil="${esc(m.key)}">Valider sans envoyer de notif</button>`;
+          else if (!m.ouvert) h += `<p class="pr-s">En attente du score final (passe le match sur « Terminé »).</p>`;
+          h += `</div>`;
+        });
+        box.innerHTML = h;
+        const t = box.querySelector('#pa-test'); if (t) t.onclick = () => window.pronoTest(!test);
+        const l = box.querySelector('#pa-lancer'); if (l) l.onclick = async () => { if (!confirm('Lancer le jeu pour tout le monde et envoyer la notif maintenant ?')) return; draw(await go({ action: 'prono_lancer' })); charger(); };
+        box.querySelectorAll('[data-ann],[data-sil]').forEach(b => b.onclick = async () => { const env = !!b.dataset.ann; if (!confirm(env ? 'Envoyer la notif du résultat des pronos à tous les abonnés ?' : 'Valider le résultat sans notif ?')) return; draw(await go({ action: 'prono_annoncer', key: b.dataset.ann || b.dataset.sil, envoyer: env })); charger(); });
+      };
+      box.innerHTML = '<h4>🔮 Pronos</h4><p class="pr-s">Chargement…</p>';
+      go({ action: 'prono_etat' }).then(draw);
+    };
+  }
 })();
 </script>
 </body>
