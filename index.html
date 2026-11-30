@@ -97,6 +97,56 @@
 .pr-adm .prev{border:2px dashed #d9c9f5;border-radius:10px;padding:8px 10px;margin-top:8px;font:500 14px/1.35 var(--body)}
 .pr-adm .prev b{display:block}
 .pr-adm .pr-btn{font-size:16px;padding:12px}
+
+/* ===== Noël ===== */
+html.noel header.top,html.noel .tabbar{background:#0f2a1a}
+html.noel body::before{background:#0f2a1a}
+html.noel header.top{position:sticky}
+html.noel header.top .brand{position:relative}
+.nl-hat{position:absolute;left:-10px;top:-14px;width:34px;pointer-events:none;transform:rotate(-12deg)}
+.nl-gar{position:absolute;left:0;right:0;bottom:-11px;height:16px;pointer-events:none;overflow:hidden;z-index:2}
+.nl-gar i{position:absolute;top:2px;width:9px;height:12px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:nlb 1.4s ease-in-out infinite alternate}
+@keyframes nlb{from{opacity:1}to{opacity:.25}}
+.nl-snow{position:fixed;inset:0;pointer-events:none;z-index:15;overflow:hidden}
+.nl-snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 5px rgba(255,255,255,.9);animation:nls linear infinite}
+@keyframes nls{to{transform:translate3d(var(--dx),110vh,0)}}
+@media (prefers-reduced-motion:reduce){.nl-snow{display:none}.nl-gar i{animation:none}}
+/* programme du mois */
+.nl-sec{padding-block:28px 6px}
+.nl-ban{display:flex;align-items:center;gap:14px;color:#fff;border-radius:14px;padding:16px 18px;background:linear-gradient(120deg,#0f5a2c,#E3110A);max-width:760px;margin:0 auto 16px}
+.nl-ban .e{font-size:42px;line-height:1}
+.nl-ban b{display:block;font:400 26px/1 var(--display);text-transform:uppercase}
+.nl-ban small{display:block;font:600 15px/1.3 var(--body);opacity:.92;margin-top:4px}
+.nl-box{max-width:760px;margin:0 auto;background:var(--surface);box-shadow:0 14px 34px rgba(0,0,0,.1)}
+.nl-hd{background:#0f2a1a;color:#fff;padding:20px 20px 22px;position:relative;overflow:hidden}
+.nl-hd .k{font:700 14px/1 var(--cond);letter-spacing:.2em;color:#7fd08f;text-transform:uppercase}
+.nl-hd h2{font:400 40px/1 var(--display);text-transform:uppercase;margin:8px 0 0;color:#fff}
+.nl-hd h2 em{font-style:normal;color:#E3110A}
+.nl-hd p{font:600 15px var(--body);color:#cfe7d4;margin:8px 0 0}
+.nl-hd .tree{position:absolute;right:16px;top:12px;font-size:64px;line-height:1}
+.nl-list{padding:4px 12px 14px}
+.nl-m{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:12px 4px;position:relative}
+.nl-m:last-child{border-bottom:0}
+.nl-d{background:#E3110A;color:#fff;border-radius:10px;text-align:center;padding:7px 0 6px}
+.nl-m.away .nl-d{background:#161212}.nl-m.ev .nl-d{background:#0f5a2c}
+.nl-d small{display:block;font:700 12px/1.1 var(--cond);letter-spacing:.1em;text-transform:uppercase}
+.nl-d b{display:block;font:400 32px/1 var(--display)}
+.nl-ch{display:inline-block;font:700 11px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;border-radius:4px;background:var(--surface-2);color:var(--muted);margin:0 4px 2px 0}
+.nl-ch.r{background:#E3110A;color:#fff}.nl-ch.g{background:#0f5a2c;color:#fff}
+.nl-vs{display:flex;align-items:center;gap:8px;margin-top:6px;min-width:0}
+.nl-vs img{width:28px;height:28px;object-fit:contain;flex:none}
+.nl-vs b{font:400 20px/1.05 var(--display);text-transform:uppercase;overflow:hidden;text-overflow:ellipsis}
+.nl-inf{font:600 14px var(--body);color:var(--muted);margin-top:5px}
+.nl-inf em{font-style:normal;color:#E3110A;font-weight:700}
+.nl-free{display:inline-block;margin-left:4px;vertical-align:1px;font:700 11px/1 var(--cond);letter-spacing:.08em;background:#FFD24A;color:#161212;padding:4px 6px;border-radius:4px}
+.nl-adm{margin-top:18px;border-top:3px solid #0f5a2c;padding-top:12px}
+.nl-adm h4{margin:0 0 6px;font:400 22px var(--display);text-transform:uppercase}
+.nl-adm p{font-size:14px;color:var(--muted);margin:0 0 8px}
+.nl-adm .prev{background:var(--bg);border-radius:8px;padding:10px 12px;font-size:14px;margin:8px 0}
+.nl-adm .prev b{display:block;font:700 12px var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.nl-btn{display:block;width:100%;margin-top:8px;border:0;border-radius:8px;background:#0f5a2c;color:#fff;padding:13px;font:700 16px var(--cond);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.nl-btn.ghost{background:var(--surface-2);color:var(--fg)}
+.nl-btn[disabled]{opacity:.6}
 </style>
 <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
@@ -487,6 +537,7 @@ nav.menu{order:2}
   </div>
 </section>
 
+<section class="nl-sec" id="programme" hidden><div class="wrap" id="nl-wrap"></div></section>
 <section class="pr-sec" id="pr-home" hidden><div class="wrap"><div class="pr-card" id="pr-card" aria-live="polite"></div></div></section>
 <section class="block" id="calendrier">
   <div class="wrap">
@@ -1391,6 +1442,88 @@ function initLive(pin, joueurs){
       };
       box.innerHTML = '<h4>🔮 Pronos</h4><p class="pr-s">Chargement…</p>';
       go({ action: 'prono_etat' }).then(draw);
+    };
+  }
+})();
+</script>
+<script>
+(function(){
+  const LIVE_ON = false, GRATUIT = ["A|2026-12-05"], NOTIF = {"titre": "🎄 Le programme de décembre est là !", "texte": "4 rendez-vous ce mois-ci, à commencer par la coupe samedi contre Barlin.", "lien": "#programme"};
+  const q = new URLSearchParams(location.search).get('noel');
+  try { if (q === 'test') localStorage.setItem('pav-noel-test', '1'); if (q === 'off') localStorage.removeItem('pav-noel-test'); } catch (e) {}
+  let test = false; try { test = localStorage.getItem('pav-noel-test') === '1'; } catch (e) {}
+  const auj = new Date();
+  const actif = auj.getMonth() === 11 && (LIVE_ON || test);
+  window.noelTest = on => { try { on ? localStorage.setItem('pav-noel-test', '1') : localStorage.removeItem('pav-noel-test'); } catch (e) {} location.reload(); };
+  const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  if (actif) {
+    document.documentElement.classList.add('noel');
+    // bonnet + guirlande
+    const brand = document.querySelector('header.top .brand');
+    if (brand) brand.insertAdjacentHTML('afterbegin', '<svg class="nl-hat" viewBox="0 0 60 50" aria-hidden="true"><path d="M8 40 Q 20 4 46 10 Q 54 14 56 30" fill="#E3110A"/><rect x="4" y="36" width="44" height="10" rx="5" fill="#fff"/><circle cx="55" cy="32" r="6" fill="#fff"/></svg>');
+    const top = document.querySelector('header.top');
+    if (top) { const g = document.createElement('div'); g.className = 'nl-gar'; g.setAttribute('aria-hidden', 'true');
+      const C = ['#FFD24A', '#E3110A', '#4AA3FF', '#7fd08f']; let h = '';
+      for (let i = 0; i < 60; i++) h += `<i style="left:${i * 34 + 8}px;background:${C[i % 4]};box-shadow:0 0 8px ${C[i % 4]};animation-delay:${(i % 2) * .7}s"></i>`;
+      g.innerHTML = h; top.appendChild(g); }
+    // neige
+    const sn = document.createElement('div'); sn.className = 'nl-snow'; sn.setAttribute('aria-hidden', 'true');
+    let h = ''; for (let i = 0; i < 26; i++) { const s = 3 + Math.random() * 6;
+      h += `<i style="left:${Math.random() * 100}%;width:${s}px;height:${s}px;opacity:${.4 + Math.random() * .5};--dx:${(Math.random() - .5) * 80}px;animation-duration:${9 + Math.random() * 10}s;animation-delay:-${Math.random() * 18}s"></i>`; }
+    sn.innerHTML = h; document.body.appendChild(sn);
+    // programme du mois
+    const MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+    const MC = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+    const JR = ['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
+    const EQ = { A: 'Senior A', B: 'Senior B' };
+    const liste = (typeof matchs !== 'undefined' ? matchs : []).filter(m => m.dt.getFullYear() === auj.getFullYear() && m.dt.getMonth() === auj.getMonth() && m.st !== 'FG').sort((a, b) => a.dt - b.dt);
+    const lg = n => typeof logoSrc === 'function' ? logoSrc(n) : 'assets/logos/fff.png';
+    const items = liste.map(m => {
+      const ev = m.comp === 'Tournoi', dom = m.lieu === 'D';
+      const comp = typeof compTxt === 'function' ? compTxt(m) : m.comp;
+      const titre = ev ? `<img src="assets/pav.png" alt=""><b>${E(m.adv)}</b>`
+        : dom ? `<img src="assets/pav.png" alt=""><b>PAV – ${E(m.adv)}</b><img src="${lg(m.adv)}" alt="">`
+              : `<img src="${lg(m.adv)}" alt=""><b>${E(m.adv)} – PAV</b>`;
+      const heure = m.h ? `<em>${E(m.h.replace(':', 'h'))}</em>` : '<em>horaire à venir</em>';
+      const score = m.joue ? ` · <em>${E(dom ? m.sp + ' – ' + m.sa : m.sa + ' – ' + m.sp)}</em>` : '';
+      return `<div class="nl-m${ev ? ' ev' : dom ? '' : ' away'}"><div class="nl-d"><small>${JR[m.dt.getDay()]}</small><b>${String(m.dt.getDate()).padStart(2, '0')}</b><small>${MC[m.dt.getMonth()]}</small></div>
+        <div><span class="nl-ch ${m.eq === 'A' ? 'r' : m.eq === 'B' ? '' : 'g'}">${E(EQ[m.eq] || m.eq)}</span><span class="nl-ch">${E(comp)}</span>
+        <div class="nl-vs">${titre}</div><div class="nl-inf">${dom ? 'À domicile' : "À l'extérieur"} · ${m.joue ? 'Terminé' + score : heure}${GRATUIT.includes(m.eq + '|' + m.d) && !m.joue ? ' <span class="nl-free">ENTRÉE GRATUITE</span>' : ''}</div></div></div>`;
+    }).join('');
+    const sec = document.getElementById('programme'), w = document.getElementById('nl-wrap');
+    if (sec && w && liste.length) {
+      const n = liste.length;
+      w.innerHTML = `<div class="nl-ban"><span class="e">🎄</span><div><b>Joyeuses fêtes !</b><small>Le PAV Futsal vous souhaite de belles fêtes de fin d'année</small></div></div>
+        <div class="nl-box"><div class="nl-hd"><div class="k">${MOIS[auj.getMonth()]} ${auj.getFullYear()}</div><h2>Le <em>programme</em></h2><p>${n} rendez-vous avant les fêtes</p><span class="tree" aria-hidden="true">🎄</span></div>
+        <div class="nl-list">${items}</div></div>`;
+      sec.hidden = false;
+      if (location.hash === '#programme') setTimeout(() => sec.scrollIntoView({ block: 'start' }), 300);
+    }
+  }
+
+  /* ----- Espace dirigeants ----- */
+  if (typeof initLive === 'function') {
+    const base = initLive;
+    initLive = function(pin, joueurs){
+      base(pin, joueurs);
+      const pan = document.querySelector('.live-panel'); if (!pan || pan.querySelector('.nl-adm')) return;
+      const box = document.createElement('div'); box.className = 'nl-adm'; pan.appendChild(box);
+      box.innerHTML = `<h4>🎄 Noël + programme</h4>
+        <p>${LIVE_ON ? '<b>En ligne</b> pour tout le monde en décembre.' : '<b>Caché</b> : seuls les téléphones en mode test le voient.'}</p>
+        <button type="button" class="nl-btn ghost" id="nl-test">${test ? 'Désactiver le mode test sur ce téléphone' : 'Afficher Noël sur ce téléphone (test)'}</button>
+        <div class="prev"><b>Notif du programme</b>${E(NOTIF.titre)}<br>${E(NOTIF.texte)}</div>
+        <button type="button" class="nl-btn" id="nl-send"${LIVE_ON ? '' : ' disabled'}>📣 Envoyer la notif à tous</button>
+        <p id="nl-msg">${LIVE_ON ? '' : 'Le bouton s’active quand le programme est en ligne.'}</p>`;
+      box.querySelector('#nl-test').onclick = () => window.noelTest(!test);
+      box.querySelector('#nl-send').onclick = async ev => {
+        if (!confirm('Envoyer la notif du programme à tous les abonnés ?')) return;
+        ev.target.disabled = true; const msg = box.querySelector('#nl-msg'); msg.textContent = 'Envoi…';
+        try { const r = await (await fetch(LIVE_API, { method: 'POST', body: JSON.stringify({ pin, action: 'notif', titre: NOTIF.titre, texte: NOTIF.texte, lien: NOTIF.lien }) })).json();
+          msg.textContent = r && r.ok ? `✅ Notif envoyée à ${r.n} téléphone${r.n > 1 ? 's' : ''}.` : '❌ Échec de l’envoi (script à mettre à jour ?).'; }
+        catch (e) { msg.textContent = '❌ Échec de l’envoi.'; }
+        ev.target.disabled = false;
+      };
     };
   }
 })();
