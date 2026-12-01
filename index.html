@@ -48,6 +48,12 @@
 .pr-btn[disabled]{opacity:.6}
 .pr-btn.ghost{background:var(--surface);color:#7a3fd1;border:2px solid #d9c9f5}
 .pr-note{font:500 13px/1.35 var(--body);color:var(--muted);text-align:center;margin:10px 0 0}
+.pr-name{display:grid;grid-template-columns:1fr 92px;gap:8px;margin-top:4px}
+.pr-in{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:10px;padding:12px 12px;font:500 17px var(--body);background:var(--surface);color:var(--fg)}
+.pr-in:focus{outline:none;border-color:#7a3fd1}
+.pr-who{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f6f1ff;color:#5a2fa3;border-radius:10px;padding:10px 14px;font:600 15px var(--body);margin-top:4px}
+.pr-who button{border:0;background:none;color:#7a3fd1;font:700 13px var(--cond);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;padding:4px}
+.pr-lab{display:block;font:700 13px var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}
 .pr-mine{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f6f1ff;border:2px solid #d9c9f5;border-radius:12px;padding:12px 14px;margin-top:14px}
 .pr-mine span{font:600 15px var(--body);color:#5a2fa3}.pr-mine b{font:400 24px var(--display);color:#161212;text-transform:uppercase}
 .pr-bars{display:flex;flex-direction:column;gap:8px;margin-top:14px}
@@ -1248,7 +1254,10 @@ function initLive(pin, joueurs){
     const lg = n => typeof logoSrc === 'function' ? logoSrc(n) : 'assets/logos/fff.png';
     const advCourt = m.adv.replace(/ (Futsal|FC|ES|US|CSA)\b.*$/, '');
     const J = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
-    let S = null, mien = null, edit = false, saisie = { pav: 0, adv: 0 };
+    let S = null, mien = null, edit = false, saisie = { pav: 0, adv: 0 }, chNom = false;
+    // identité de jeu enregistrée une seule fois sur le téléphone (servira pour tous les jeux de l'appli)
+    let joueur = null; try { joueur = JSON.parse(localStorage.getItem('pav-joueur') || 'null'); } catch (e) {}
+    const nomTxt = j => j ? j.prenom + ' ' + j.init + '.' : '';
     try { mien = JSON.parse(localStorage.getItem(LS) || 'null'); } catch (e) {}
     const ouvertLocal = () => new Date() < m.dt;
     const finalScore = () => {
@@ -1287,24 +1296,35 @@ function initLive(pin, joueurs){
         const tAdv = `<div class="pr-tm"><img src="${lg(m.adv)}" alt=""><span>${E(advCourt)}</span>${st('adv')}</div>`;
         card.innerHTML = `${head}<div class="pr-t">Ton prono pour ${J[m.dt.getDay()]} ?</div><p class="pr-s">${E(typeof compTxt === 'function' ? compTxt(m) : m.comp)} · ${m.h ? m.h.replace(':', 'h') : ''}</p>
           <div class="pr-score">${dom ? tPav : tAdv}<span class="pr-sep">–</span>${dom ? tAdv : tPav}</div>
+          ${joueur && !chNom ? `<div class="pr-who"><span>🙋 ${E(nomTxt(joueur))}</span><button type="button" id="pr-chg">Changer</button></div>`
+            : `<span class="pr-lab">Ton prénom et l'initiale de ton nom</span><div class="pr-name"><input class="pr-in" id="pr-pre" maxlength="20" autocomplete="given-name" placeholder="Prénom" value="${E(joueur ? joueur.prenom : '')}"><input class="pr-in" id="pr-ini" maxlength="1" placeholder="Nom" value="${E(joueur ? joueur.init : '')}" style="text-align:center;text-transform:uppercase"></div>`}
           <button type="button" class="pr-btn" id="pr-ok">Valider mon prono</button>
           <p class="pr-note">Modifiable jusqu'au coup d'envoi · juste pour le fun, pas de classement</p><p class="pr-note" id="pr-msg"></p>`;
         card.querySelectorAll('.pr-stp button').forEach(b => b.onclick = () => { const k = b.dataset.k; saisie[k] = Math.max(0, Math.min(30, saisie[k] + +b.dataset.d)); document.getElementById('pr-' + k).textContent = saisie[k]; });
         document.getElementById('pr-ok').onclick = envoyer;
+        const cg = document.getElementById('pr-chg'); if (cg) cg.onclick = () => { chNom = true; render(); };
         return;
       }
       card.innerHTML = `${head}<div class="pr-t">${ouvertLocal() ? 'C’est noté !' : 'Pronos fermés'}</div>
-        ${mien ? `<div class="pr-mine"><span>Ton prono</span><b>${aff(mien.pav, mien.adv)}</b></div>` : `<p class="pr-s">Le match a commencé, les pronos sont fermés.</p>`}
+        ${mien ? `<div class="pr-mine"><span>${joueur ? '🙋 ' + E(nomTxt(joueur)) : 'Ton prono'}</span><b>${aff(mien.pav, mien.adv)}</b></div>` : `<p class="pr-s">Le match a commencé, les pronos sont fermés.</p>`}
         ${bars()}
         ${ouvertLocal() ? '<button type="button" class="pr-btn ghost" id="pr-mod">Modifier mon prono</button>' : ''}`;
       const b = document.getElementById('pr-mod'); if (b) b.onclick = () => { edit = true; saisie = { pav: mien.pav, adv: mien.adv }; render(); };
     };
     async function envoyer(ev) {
-      ev.target.disabled = true; const msg = document.getElementById('pr-msg');
+      const msg = document.getElementById('pr-msg');
+      let j = joueur;
+      const ip = document.getElementById('pr-pre'), ii = document.getElementById('pr-ini');
+      if (ip) {
+        const pre = ip.value.trim().replace(/\s+/g, ' '), ini = ii.value.trim().toUpperCase();
+        if (!/^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ' -]{1,19}$/.test(pre) || !/^[A-Z]$/.test(ini)) { msg.textContent = 'Indique ton prénom et la première lettre de ton nom.'; return; }
+        j = { prenom: pre.charAt(0).toUpperCase() + pre.slice(1), init: ini };
+      }
+      ev.target.disabled = true;
       try {
-        const r = await (await fetch(LIVE_API, { method: 'POST', body: JSON.stringify({ action: 'prono', key: KEY, id: pid, pav: saisie.pav, adv: saisie.adv }) })).json();
-        if (r && r.ok) { S = r; mien = { pav: saisie.pav, adv: saisie.adv }; try { localStorage.setItem(LS, JSON.stringify(mien)); } catch (e) {} edit = false; render(); return; }
-        msg.textContent = r && r.error === 'ferme' ? 'Les pronos sont fermés pour ce match.' : 'Oups, ça n’a pas marché. Réessaie dans un instant.';
+        const r = await (await fetch(LIVE_API, { method: 'POST', body: JSON.stringify({ action: 'prono', key: KEY, id: pid, nom: nomTxt(j), pav: saisie.pav, adv: saisie.adv }) })).json();
+        if (r && r.ok) { joueur = j; chNom = false; try { localStorage.setItem('pav-joueur', JSON.stringify(j)); } catch (e) {} S = r; mien = { pav: saisie.pav, adv: saisie.adv }; try { localStorage.setItem(LS, JSON.stringify(mien)); } catch (e) {} edit = false; render(); return; }
+        msg.textContent = r && r.error === 'ferme' ? 'Les pronos sont fermés pour ce match.' : r && r.error === 'nom' ? 'Ce prénom n’est pas accepté, essaie avec ton vrai prénom.' : 'Oups, ça n’a pas marché. Réessaie dans un instant.';
       } catch (e) { msg.textContent = 'Pas de connexion. Réessaie dans un instant.'; }
       ev.target.disabled = false;
     }
@@ -1328,7 +1348,7 @@ function initLive(pin, joueurs){
       box.innerHTML = '<h4>🔮 Prono test</h4><p>Chargement…</p>';
       post({ action: 'prono_stats' }).then(r => {
         const l = r && r.ok ? r.matchs : null;
-        box.innerHTML = `<h4>🔮 Prono test</h4>${l ? l.map(x => `<p><span class="big">${x.n}</span> participant${x.n > 1 ? 's' : ''} · ${E(x.key.split('|')[1].split('-').reverse().join('/'))}${x.ouvert ? ' · ouvert' : ' · fermé'}</p>`).join('') : '<p>Compteur indisponible (script à mettre à jour ?).</p>'}
+        box.innerHTML = `<h4>🔮 Prono test</h4>${l ? l.map(x => `<p><span class="big">${x.n}</span> participant${x.n > 1 ? 's' : ''} · ${E(x.key.split('|')[1].split('-').reverse().join('/'))}${x.ouvert ? ' · ouvert' : ' · fermé'}</p>${x.noms && x.noms.length ? `<p style="font-size:13px">Derniers : ${x.noms.map(E).join(', ')}</p>` : ''}`).join('') : '<p>Compteur indisponible (script à mettre à jour ?).</p>'}
           <div class="prev"><b>Notif du prono</b>${E(NOTIF.titre)}<br>${E(NOTIF.texte)}</div>
           <button type="button" class="pr-btn" id="pa-notif">📣 Envoyer la notif à tous</button><p id="pa-msg"></p>`;
         box.querySelector('#pa-notif').onclick = async ev => {
