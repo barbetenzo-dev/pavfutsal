@@ -62,6 +62,7 @@ html.noel header.top .brand{position:relative}
 .nl-m.away .nl-d{background:#161212}.nl-m.ev .nl-d{background:#0f5a2c}
 .nl-d small{display:block;font:700 12px/1.1 var(--cond);letter-spacing:.1em;text-transform:uppercase}
 .nl-d b{display:block;font:400 32px/1 var(--display)}
+.nl-d b i{display:block;font:700 12px/1.1 var(--cond);font-style:normal;letter-spacing:.06em;margin-top:2px}
 .nl-ch{display:inline-block;font:700 11px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;border-radius:4px;background:var(--surface-2);color:var(--muted);margin:0 4px 2px 0}
 .nl-ch.r{background:#E3110A;color:#fff}.nl-ch.g{background:#0f5a2c;color:#fff}
 .nl-vs{display:flex;align-items:center;gap:8px;margin-top:6px;min-width:0}
@@ -1195,7 +1196,7 @@ function initLive(pin, joueurs){
 </script>
 <script>
 (function(){
-  const LIVE_ON = true, GRATUIT = ["A|2026-12-05"], NOTIF = {"titre": "🎄 Le programme de décembre est là !", "texte": "4 rendez-vous ce mois-ci, à commencer par la coupe samedi contre Barlin.", "lien": "#programme"};
+  const LIVE_ON = true, GRATUIT = ["A|2026-12-05"], NOTIF = {"titre": "🎄 Le programme de décembre est là !", "texte": "5 rendez-vous ce mois-ci, à commencer par la coupe samedi contre Barlin.", "lien": "#programme"}, EVENTS = [{"d": "2026-12-18", "fin": "2026-12-20", "titre": "Marché de Noël de Pont-à-Vendin", "info": "Buvette tenue par le PAV · ven. 18, sam. 19 et dim. 20"}];
   const q = new URLSearchParams(location.search).get('noel');
   try { if (q === 'test') localStorage.setItem('pav-noel-test', '1'); if (q === 'off') localStorage.removeItem('pav-noel-test'); } catch (e) {}
   let test = false; try { test = localStorage.getItem('pav-noel-test') === '1'; } catch (e) {}
@@ -1226,7 +1227,11 @@ function initLive(pin, joueurs){
     const EQ = { A: 'Senior A', B: 'Senior B' };
     const liste = (typeof matchs !== 'undefined' ? matchs : []).filter(m => m.dt.getFullYear() === auj.getFullYear() && m.dt.getMonth() === auj.getMonth() && m.st !== 'FG').sort((a, b) => a.dt - b.dt);
     const lg = n => typeof logoSrc === 'function' ? logoSrc(n) : 'assets/logos/fff.png';
+    EVENTS.forEach(e => { const dt = new Date(e.d + 'T12:00:00'); if (dt.getFullYear() === auj.getFullYear() && dt.getMonth() === auj.getMonth()) liste.push({ evt: e, dt }); });
+    liste.sort((a, b) => a.dt - b.dt);
     const items = liste.map(m => {
+      if (m.evt) return `<div class="nl-m ev"><div class="nl-d"><small>${JR[m.dt.getDay()]}</small><b>${String(m.dt.getDate()).padStart(2, '0')}${m.evt.fin ? '<i>→' + Number(m.evt.fin.slice(8)) + '</i>' : ''}</b><small>${MC[m.dt.getMonth()]}</small></div>
+        <div><span class="nl-ch g">CLUB</span><span class="nl-ch">ÉVÉNEMENT</span><div class="nl-vs"><span style="font-size:24px;line-height:1">🎄</span><b>${E(m.evt.titre)}</b></div><div class="nl-inf">${E(m.evt.info)}</div></div></div>`;
       const ev = m.comp === 'Tournoi', dom = m.lieu === 'D';
       const comp = typeof compTxt === 'function' ? compTxt(m) : m.comp;
       const titre = ev ? `<img src="assets/pav.png" alt=""><b>${E(m.adv)}</b>`
