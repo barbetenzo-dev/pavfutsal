@@ -97,6 +97,47 @@
 .pr-chk circle{fill:#7a3fd1}.pr-chk path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:prDraw .45s .25s ease-out forwards}
 .pr-burst{position:absolute;left:50%;top:90px;width:0;height:0;pointer-events:none}
 .pr-burst i{position:absolute;width:9px;height:9px;border-radius:50%;animation:prSpark .9s cubic-bezier(.2,.8,.2,1) forwards}
+
+/* ===== Design « carte premium » (validé le 1/12) ===== */
+.pr-card.pa{background:radial-gradient(circle at 50% -10%,#4b2391,#16101f 68%);color:#fff;border-top:0;border-radius:22px;box-shadow:0 24px 50px rgba(58,20,120,.35);padding:20px 18px 18px}
+.pr-card.pa::before{content:"";position:absolute;left:50%;top:-180px;width:520px;height:520px;margin-left:-260px;border-radius:50%;background:radial-gradient(circle,rgba(160,100,255,.38),rgba(160,100,255,0) 60%);pointer-events:none}
+.pr-card.pa>*{position:relative}
+.pa .pr-k{background:rgba(255,255,255,.14)}.pa .pr-k.l{background:rgba(164,108,255,.28);color:#e0d2fb}
+.pa .pr-t{color:#fff;text-align:center;font-size:32px;margin-top:16px}
+.pa .pr-s{color:#cbb6f2;text-align:center}
+.pa .pr-tm span{color:#fff}
+.pa .pr-tm img{width:64px;height:64px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5))}
+.pa .pr-sep{color:#6a5a86;align-self:center;margin-top:60px}
+.pr-wh{position:relative;width:84px;height:156px;border-radius:16px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.12);overflow:hidden;margin-top:4px}
+.pr-wh::before{content:"";position:absolute;left:6px;right:6px;top:52px;height:52px;border-radius:12px;background:rgba(122,63,209,.38);border:2px solid #a77cf0;pointer-events:none}
+.pr-wh::after{content:"";position:absolute;inset:0;background:linear-gradient(#1b1327,rgba(27,19,39,0) 34%,rgba(27,19,39,0) 66%,#1b1327);pointer-events:none}
+.pr-wh .sc{position:absolute;inset:0;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.pr-wh .sc::-webkit-scrollbar{display:none}
+.pr-wh .sc i{display:block;height:52px}
+.pr-wh .sc b{display:block;height:52px;line-height:52px;text-align:center;font:400 40px var(--display);scroll-snap-align:center;color:rgba(255,255,255,.45);transition:color .2s,transform .2s;cursor:pointer}
+.pr-wh .sc b.on{color:#fff;transform:scale(1.12)}
+.pa .pr-btn{background:linear-gradient(90deg,#7a3fd1,#a46cff);border-radius:14px}
+.pa .pr-btn.ghost{background:transparent;color:#e0d2fb;border:2px solid rgba(255,255,255,.22)}
+.pa .pr-who{background:rgba(255,255,255,.08);color:#e0d2fb}.pa .pr-who button{color:#c9a8ff}
+.pa .pr-in{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.2)}.pa .pr-in::placeholder{color:#a99bc4}
+.pa .pr-lab{color:#cbb6f2}.pa .pr-note{color:#a99bc4}
+.pa .pr-mine{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);justify-content:center;flex-direction:column;gap:6px;text-align:center}
+.pa .pr-mine span{color:#cbb6f2}.pa .pr-mine b{color:#fff;font-size:34px}
+.pa .pr-fact{border-top-color:rgba(255,255,255,.12);color:#cbb6f2}.pa .pr-fact b{color:#fff}
+.pa .pr-fin{background:rgba(0,0,0,.32)}
+.pr-ok{display:block;width:72px;height:72px;margin:6px auto 0}
+.pr-ok circle{fill:#7a3fd1}.pr-ok path{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:prDraw .45s .35s ease-out forwards}
+.pr-donut{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:center;margin-top:16px}
+.pr-donut svg{width:132px;height:132px;transform:rotate(-90deg)}
+.pr-donut circle{fill:none;stroke-width:22;transition:stroke-dasharray 1s cubic-bezier(.2,.8,.2,1)}
+.pr-donut .bg{stroke:#2a2040}.pr-donut .s1{stroke:#a46cff}.pr-donut .s2{stroke:#6a5a86;transition-delay:.35s}.pr-donut .s3{stroke:#3b6fe0;transition-delay:.6s}
+.pr-donut .lg{display:flex;flex-direction:column;gap:8px;font:600 14px var(--body);color:#e0d2fb}
+.pr-donut .lg div{display:flex;align-items:center;gap:8px}
+.pr-donut .lg i{width:12px;height:12px;border-radius:4px;flex:none}
+.pr-donut .lg em{font-style:normal;margin-left:auto;font:400 22px var(--display);color:#fff}
+.pr-card.fl-out{transition:transform .32s ease-in;transform:perspective(1200px) rotateY(90deg)}
+.pr-card.fl-in{animation:prFlipIn .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes prFlipIn{from{transform:perspective(1200px) rotateY(-90deg)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.pr-card *,.pr-card{animation:none!important}.pr-bar div i{transition:none}}
 
 /* ===== Noël ===== */
@@ -1457,17 +1498,19 @@ function initLive(pin, joueurs){
     };
     const aff = (p, a) => dom ? `PAV ${p}-${a} ${E(advCourt)}` : `${E(advCourt)} ${a}-${p} PAV`;
     const head = `<span class="pr-k">🔮 Prono</span><span class="pr-k l">Pour le fun</span>`;
-    const bars = () => !S ? '' : `<div class="pr-bars">
-      <div class="pr-bar"><span>Victoire PAV</span><div><i data-w="${S.pct.v}"></i></div><em data-v="${S.pct.v}">0%</em></div>
-      <div class="pr-bar"><span>Match nul</span><div><i data-w="${S.pct.n}"></i></div><em data-v="${S.pct.n}">0%</em></div>
-      <div class="pr-bar"><span>Victoire ${E(advCourt)}</span><div><i data-w="${S.pct.d}"></i></div><em data-v="${S.pct.d}">0%</em></div></div>
+    const CI = 2 * Math.PI * 46;
+    const arc = (cls, v, off) => `<circle class="${cls}" cx="60" cy="60" r="46" stroke-dasharray="0 ${CI}" stroke-dashoffset="${-off * CI / 100}" data-a="${v * CI / 100} ${CI}"/>`;
+    const bars = () => !S ? '' : `<div class="pr-donut"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="46"/>${arc('s1', S.pct.v, 0)}${arc('s2', S.pct.n, S.pct.v)}${arc('s3', S.pct.d, S.pct.v + S.pct.n)}</svg>
+      <div class="lg"><div><i style="background:#a46cff"></i>Victoire PAV<em data-v="${S.pct.v}">0%</em></div><div><i style="background:#6a5a86"></i>Match nul<em data-v="${S.pct.n}">0%</em></div><div><i style="background:#3b6fe0"></i>Victoire ${E(advCourt)}<em data-v="${S.pct.d}">0%</em></div></div></div>
       ${S.top ? `<div class="pr-fact"><span>Score le plus joué</span><b>${aff(...S.top.split('-'))}</b></div>` : ''}`;
     const reduit = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     const compte = (el, v) => { if (reduit) { el.textContent = v + '%'; return; } const t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / 1000); el.textContent = Math.round(v * (1 - Math.pow(1 - k, 3))) + '%'; if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
     const animer = fx => {
       [...card.children].forEach((el, i) => { if (i > 1) { el.classList.add('pr-up'); el.style.animationDelay = (i * 70) + 'ms'; } });
       requestAnimationFrame(() => requestAnimationFrame(() => card.querySelectorAll('.pr-bar i').forEach(i => i.style.width = i.dataset.w + '%')));
-      card.querySelectorAll('.pr-bar em').forEach(em => compte(em, +em.dataset.v));
+      card.querySelectorAll('.pr-bar em,.pr-donut em').forEach(em => compte(em, +em.dataset.v));
+      requestAnimationFrame(() => requestAnimationFrame(() => card.querySelectorAll('.pr-donut circle[data-a]').forEach(c => c.setAttribute('stroke-dasharray', c.dataset.a))));
+      roues();
       card.querySelectorAll('.pr-mine,.pr-fin').forEach(el => el.classList.add('pop'));
       if (fx === 'ok' && !reduit) {
         const b = document.createElement('div'); b.className = 'pr-burst';
@@ -1478,7 +1521,23 @@ function initLive(pin, joueurs){
       }
     };
     if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { card.classList.add('vu'); io.disconnect(); } }), { threshold: .2 }); io.observe(card); } else card.classList.add('vu');
-    const render = fx => { render0(); animer(fx); };
+    card.classList.add('pa');
+    const render = fx => {
+      if (fx === 'ok' && !reduit) { card.classList.remove('fl-in'); card.classList.add('fl-out'); setTimeout(() => { card.classList.remove('fl-out'); render0(); card.classList.add('fl-in'); animer(fx); setTimeout(() => card.classList.remove('fl-in'), 600); }, 330); return; }
+      render0(); animer(fx);
+    };
+    /* roues de score : défilement aimanté, un chiffre par cran */
+    const H = 52;
+    function roues(){
+      card.querySelectorAll('.pr-wh .sc').forEach(sc => {
+        const k = sc.dataset.k, items = [...sc.querySelectorAll('b')];
+        const marque = () => { const i = Math.max(0, Math.min(items.length - 1, Math.round(sc.scrollTop / H))); items.forEach((b, j) => b.classList.toggle('on', j === i)); return i; };
+        sc.scrollTop = saisie[k] * H; marque();
+        let t = null, der = saisie[k];
+        sc.addEventListener('scroll', () => { const i = marque(); if (i !== der) { der = i; if (navigator.vibrate) try { navigator.vibrate(6); } catch (e) {} } clearTimeout(t); t = setTimeout(() => { saisie[k] = marque(); }, 90); }, { passive: true });
+        items.forEach((b, j) => b.addEventListener('click', () => { sc.scrollTo({ top: j * H, behavior: 'smooth' }); saisie[k] = j; }));
+      });
+    }
     const render0 = () => {
       sec.hidden = false;
       const fin = finalScore();
@@ -1498,7 +1557,7 @@ function initLive(pin, joueurs){
         return;
       }
       if (ouvertLocal() && (!mien || edit)) {
-        const st = (k) => `<div class="pr-stp"><button type="button" data-k="${k}" data-d="-1" aria-label="moins">−</button><output id="pr-${k}">${saisie[k]}</output><button type="button" data-k="${k}" data-d="1" aria-label="plus">+</button></div>`;
+        const st = (k) => `<div class="pr-wh"><div class="sc" data-k="${k}" role="listbox" aria-label="Buts ${k === 'pav' ? 'du PAV' : 'adverses'}"><i></i>${Array.from({ length: 16 }, (_, n) => `<b role="option">${n}</b>`).join('')}<i></i></div></div>`;
         const tPav = `<div class="pr-tm"><img src="assets/pav.png" alt=""><span>PAV</span>${st('pav')}</div>`;
         const tAdv = `<div class="pr-tm"><img src="${lg(m.adv)}" alt=""><span>${E(advCourt)}</span>${st('adv')}</div>`;
         card.innerHTML = `${head}<div class="pr-t">Ton prono pour ${J[m.dt.getDay()]} ?</div><p class="pr-s">${E(typeof compTxt === 'function' ? compTxt(m) : m.comp)} · ${m.h ? m.h.replace(':', 'h') : ''}</p>
@@ -1512,7 +1571,7 @@ function initLive(pin, joueurs){
         const cg = document.getElementById('pr-chg'); if (cg) cg.onclick = () => { chNom = true; render(); };
         return;
       }
-      card.innerHTML = `${head}<div class="pr-t">${ouvertLocal() ? '<svg class="pr-chk" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17"/><path d="M10 17.5l5 5 9-10"/></svg>C’est noté !' : 'Pronos fermés'}</div>
+      card.innerHTML = `${head}<div class="pr-t">${ouvertLocal() ? '<svg class="pr-ok" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36"/><path d="M21 37l10 10 20-22"/></svg>C’est noté !' : 'Pronos fermés'}</div>
         ${mien ? `<div class="pr-mine"><span>${joueur ? '🙋 ' + E(nomTxt(joueur)) : 'Ton prono'}</span><b>${aff(mien.pav, mien.adv)}</b></div>` : `<p class="pr-s">Le match a commencé, les pronos sont fermés.</p>`}
         ${bars()}
         ${ouvertLocal() ? '<button type="button" class="pr-btn ghost" id="pr-mod">Modifier mon prono</button>' : ''}`;
