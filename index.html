@@ -1880,6 +1880,10 @@ function initLive(pin, joueurs){
   let deja = null; try { deja = localStorage.getItem('pav-stat-j'); } catch (e) {}
   if (deja !== auj) { try { localStorage.setItem('pav-stat-j', auj); } catch (e) {} setTimeout(() => envoyer({ type: 'visite', mode, os, src: viaNotif ? 'Notification' : 'Directe' }), 2500); }
   if (viaNotif) try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+  // installation : première ouverture de l'appli installée sur ce téléphone (+ événement Android « appinstalled »)
+  const install = () => { try { if (localStorage.getItem('pav-stat-inst')) return; localStorage.setItem('pav-stat-inst', '1'); } catch (e) { return; } setTimeout(() => envoyer({ type: 'install', os }), 3000); };
+  if (mode === 'Appli') install();
+  window.addEventListener('appinstalled', install);
   // match suivi en direct : une fois par téléphone et par match
   const direct = () => {
     try {
