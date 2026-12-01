@@ -1649,7 +1649,7 @@ function initLive(pin, joueurs){
   const enCours = () => typeof LIVE !== 'undefined' && LIVE && LIVE.key && LIVE.phase && LIVE.phase !== 'Terminé' && typeof liveMatch === 'function' && liveMatch();
   const admin = () => !!document.querySelector('.live-panel #lv-pub');
   let VUS = 0, CLAPS = 0, attente = 0, minuteur = null;
-  window.pavVuParams = () => enCours() && pid ? '&k=' + encodeURIComponent(LIVE.key) + '&vu=' + pid : '';
+  window.pavVuParams = () => enCours() ? '&k=' + encodeURIComponent(LIVE.key) : '';
   window.pavLiveExtra = j => { if (j && typeof j.vus === 'number') VUS = j.vus; if (j && typeof j.claps === 'number') CLAPS = Math.max(CLAPS, j.claps + attente); maj(); };
   const envoyerClaps = async () => {
     minuteur = null; const n = attente; if (!n || !enCours()) return; attente = 0;
@@ -1667,9 +1667,8 @@ function initLive(pin, joueurs){
     const live = !!box.querySelector('.live-score');
     const vivant = live && enCours();
     box.classList.toggle('fx-live', live);
-    if (vivant && !box.querySelector('.fx-foot')) {
-      box.insertAdjacentHTML('beforeend', `<div class="fx-foot">👀 <b id="fx-vu">${fmt(Math.max(1, VUS))}</b> supporters en direct</div>
-        <div class="fx-clap"><button type="button" id="fx-cb">👏 Allez PAV !</button><span><b id="fx-cl">${fmt(CLAPS)}</b>applaudissements</span></div>`);
+    if (vivant && !box.querySelector('.fx-clap')) {
+      box.insertAdjacentHTML('beforeend', `<div class="fx-clap"><button type="button" id="fx-cb">👏 Allez PAV !</button><span><b id="fx-cl">${fmt(CLAPS)}</b>applaudissements</span></div>`);
       const b = box.querySelector('#fx-cb'), zone = box.querySelector('.fx-clap');
       b.addEventListener('click', () => {
         attente++; CLAPS++; maj();
@@ -1690,7 +1689,7 @@ function initLive(pin, joueurs){
     const recent = LIVE.maj && (Date.now() - new Date(LIVE.maj).getTime()) < 5 * 60000;
     const avant = rec && rec.key === key ? rec.n : (recent ? n - 1 : n);
     try { localStorage.setItem('pav-celeb', JSON.stringify({ key, n })); } catch (e) {}
-    if (n > avant && recent && !admin() && !enCoursFx) jouer(avant, n);
+    if (n > avant && recent && !enCoursFx) jouer(avant, n);
   }
   function jouer(a, n){
     enCoursFx = true;
