@@ -1786,7 +1786,7 @@ function initLive(pin, joueurs){
 </script>
 <script>
 (function(){
-  const LIVE_ON = false, GRATUIT = ["A|2026-12-05"];
+  const LIVE_ON = true, GRATUIT = ["A|2026-12-05"];
   const q = new URLSearchParams(location.search).get('vivant');
   try { if (q === 'test') localStorage.setItem('pav-viv-test', '1'); if (q === 'off') localStorage.removeItem('pav-viv-test'); } catch (e) {}
   let test = false; try { test = localStorage.getItem('pav-viv-test') === '1'; } catch (e) {}
@@ -1823,7 +1823,7 @@ function initLive(pin, joueurs){
     let h = '';
     if (vic) {
       const sc = vic.lieu === 'D' ? `PAV ${vic.eq} ${vic.sp} – ${vic.sa} ${E(court(vic.adv))}` : `${E(court(vic.adv))} ${vic.sa} – ${vic.sp} PAV ${vic.eq}`;
-      h += `<section class="mo-vic" id="mo-vic">${tag(vicTest)}<i class="sh"></i><small>${E(typeof compTxt === 'function' ? compTxt(vic) : vic.comp)}</small><h2>VICTOIRE 🔥</h2><span class="sc">${sc}</span></section>`;
+      h += `<section class="mo-vic" id="mo-vic">${tag(vicTest)}<i class="sh"></i><small>${E(typeof compTxt === 'function' ? compTxt(vic) : vic.comp)}</small><h2>VICTOIRE !</h2><span class="sc">${sc}</span></section>`;
     }
     if (jj && !enDirect()) {
       const d = jj.dt, dom = jj.lieu === 'D';
