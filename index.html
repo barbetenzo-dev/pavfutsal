@@ -1866,5 +1866,32 @@ function initLive(pin, joueurs){
   }
 })();
 </script>
+<script>
+(function(){
+  if (typeof LIVE_API === 'undefined') return;
+  let pid = ''; try { pid = localStorage.getItem('pav-pid') || ''; if (!pid) { pid = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(36).padStart(2, '0')).join('').replace(/[^a-z0-9]/g, '').slice(0, 20); localStorage.setItem('pav-pid', pid); } } catch (e) {}
+  if (!pid) return;
+  const ua = navigator.userAgent;
+  const os = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? 'iPhone' : /Android/.test(ua) ? 'Android' : 'Ordinateur';
+  const mode = document.documentElement.classList.contains('app') ? 'Appli' : 'Navigateur';
+  const viaNotif = /[?&]src=notif\b/.test(location.search);
+  const envoyer = corps => { try { fetch(LIVE_API, { method: 'POST', body: JSON.stringify(Object.assign({ action: 'stat', id: pid }, corps)), keepalive: true }).catch(() => {}); } catch (e) {} };
+  const auj = new Date().toISOString().slice(0, 10);
+  let deja = null; try { deja = localStorage.getItem('pav-stat-j'); } catch (e) {}
+  if (deja !== auj) { try { localStorage.setItem('pav-stat-j', auj); } catch (e) {} setTimeout(() => envoyer({ type: 'visite', mode, os, src: viaNotif ? 'Notification' : 'Directe' }), 2500); }
+  if (viaNotif) try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+  // match suivi en direct : une fois par téléphone et par match
+  const direct = () => {
+    try {
+      if (typeof LIVE === 'undefined' || !LIVE || !LIVE.key || !LIVE.phase || LIVE.phase === 'Avant-match' || LIVE.phase === 'Terminé') return;
+      if (typeof liveMatch === 'function' && !liveMatch()) return;
+      const k = 'pav-stat-d-' + LIVE.key; if (localStorage.getItem(k)) return; localStorage.setItem(k, '1');
+      envoyer({ type: 'direct', k: LIVE.key });
+    } catch (e) {}
+  };
+  const box = document.getElementById('next'); if (box) new MutationObserver(direct).observe(box, { childList: true });
+  direct();
+})();
+</script>
 </body>
 </html>
