@@ -242,6 +242,61 @@ html.noel header.top .brand{position:relative}
 .next.fx-flash{animation:fxFlash .9s ease-out}
 @keyframes fxFlash{0%{box-shadow:0 0 0 0 rgba(227,17,10,0)}30%{box-shadow:0 0 0 6px rgba(227,17,10,1)}100%{box-shadow:0 18px 40px rgba(0,0,0,.35)}}
 @media (prefers-reduced-motion:reduce){.fx-hand{display:none}#fx-but,#fx-but *{transition:none!important;animation:none!important}}
+
+/* ===== Écran d'ouverture ===== */
+#mo-splash{position:fixed;inset:0;z-index:2000;background:#0b0b0b;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .55s cubic-bezier(.7,0,.3,1)}
+#mo-splash.out{transform:translateY(-100%)}
+#mo-splash .gl{position:absolute;left:50%;top:50%;width:140vmin;height:140vmin;margin:-70vmin 0 0 -70vmin;border-radius:50%;background:radial-gradient(circle,rgba(227,17,10,.42),rgba(227,17,10,0) 60%);animation:moGl 1.1s ease-out both}
+#mo-splash img{width:104px;position:relative;animation:moLogo .6s cubic-bezier(.2,.8,.2,1) .1s both}
+#mo-splash .ln{width:150px;height:3px;background:var(--rouge);margin-top:22px;position:relative;animation:moLn .5s cubic-bezier(.7,0,.3,1) .55s both}
+#mo-splash b{position:relative;margin-top:14px;font:400 32px/1 var(--display);color:#fff;letter-spacing:.04em;animation:moUp .45s ease .75s both}
+#mo-splash small{position:relative;margin-top:8px;font:700 11px var(--cond);letter-spacing:.34em;color:#8d8584;animation:moUp .45s ease .85s both}
+@keyframes moGl{from{transform:scale(.3);opacity:0}}
+@keyframes moLogo{from{transform:scale(.5);opacity:0}70%{transform:scale(1.06)}}
+@keyframes moLn{from{transform:scaleX(0)}}
+@keyframes moUp{from{transform:translateY(16px);opacity:0}}
+/* ===== Jour J ===== */
+.mo-jj{position:relative;overflow:hidden;background:var(--rouge);color:#fff;text-align:center;padding:30px 16px 28px}
+.mo-jj::before,.mo-jj::after{content:"";position:absolute;top:-50%;width:44px;height:200%;background:rgba(255,255,255,.07);transform:rotate(20deg);animation:moStripe 6s linear infinite}
+.mo-jj::before{left:65%}.mo-jj::after{left:78%;animation-delay:-3s}
+@keyframes moStripe{from{transform:translateX(-120px) rotate(20deg)}to{transform:translateX(120px) rotate(20deg)}}
+.mo-jj>*{position:relative}
+.mo-jj small{display:block;font:700 13px var(--cond);letter-spacing:.3em;color:#ffd0cc}
+.mo-jj h2{margin:8px 0 0;font:400 58px/.95 var(--display);text-transform:uppercase;text-shadow:0 6px 0 #8E0A05;color:#fff}
+.mo-jj .vs{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:20px}
+.mo-jj .vs img{width:66px;height:66px;object-fit:contain;background:#fff;border-radius:50%;padding:5px}
+.mo-jj .vs i{font-style:normal;font:400 32px var(--display)}
+.mo-jj .vs span{display:block;font:700 12px var(--cond);letter-spacing:.06em;margin-top:6px;max-width:110px}
+.mo-jj .cd{display:flex;gap:8px;justify-content:center;margin-top:20px}
+.mo-jj .cd div{background:rgba(0,0,0,.25);border-radius:10px;width:84px;padding:9px 0 7px}
+.mo-jj .cd b{display:block;font:400 40px/1 var(--display);font-variant-numeric:tabular-nums}
+.mo-jj .cd b.tk{animation:moTk .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes moTk{from{transform:translateY(-50%);opacity:0}}
+.mo-jj .cd span{font:700 10px var(--cond);letter-spacing:.14em;color:#ffd0cc}
+.mo-jj .inf{margin-top:16px;font:600 15px var(--body)}
+.mo-jj .inf em{font-style:normal;background:#fff;color:var(--rouge);padding:3px 8px;border-radius:5px;font-weight:700}
+.mo-jj.in h2{animation:moSlam .45s cubic-bezier(.6,0,.4,1) both}
+.mo-jj.in .vs img{animation:moLogo .5s cubic-bezier(.2,.8,.2,1) .35s both}
+.mo-jj.in .vs>div:last-child img{animation-delay:.5s}
+.mo-jj.in .cd div{animation:moUp .4s ease both}
+.mo-jj.in .cd div:nth-child(1){animation-delay:.6s}.mo-jj.in .cd div:nth-child(2){animation-delay:.7s}.mo-jj.in .cd div:nth-child(3){animation-delay:.8s}
+@keyframes moSlam{from{transform:scale(2.2);opacity:0}}
+/* ===== Victoire ===== */
+.mo-vic{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--rouge),#8E0A05);color:#fff;text-align:center;padding:26px 16px 24px}
+.mo-vic small{display:block;text-transform:uppercase;font:700 13px var(--cond);letter-spacing:.3em;color:#ffd0cc}
+.mo-vic h2{margin:6px 0 0;font:400 64px/1 var(--display);text-shadow:0 6px 0 rgba(0,0,0,.25);color:#fff}
+.mo-vic .sc{display:block;font:400 26px/1 var(--display);margin-top:10px;letter-spacing:.02em}
+.mo-vic .sh{position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.3),rgba(255,255,255,0));transform:skewX(-20deg);animation:moSh 3.5s ease-in-out 1s infinite}
+@keyframes moSh{0%{left:-60%}40%,100%{left:130%}}
+.mo-vic.in h2{animation:moSlam .45s cubic-bezier(.6,0,.4,1) .15s both}
+.mo-vic.in .sc{animation:moUp .4s ease .5s both}
+.mo-cf{position:fixed;top:-20px;width:9px;height:15px;z-index:1500;pointer-events:none;animation:moFall linear forwards}
+@keyframes moFall{to{transform:translate(var(--x),110vh) rotate(var(--r));}}
+.mo-test{position:absolute;right:10px;top:10px;font:700 10px var(--cond);letter-spacing:.1em;background:#111;color:#FFD24A;padding:3px 6px;border-radius:4px}
+.mo-adm{margin-top:18px;border-top:3px solid #111;padding-top:12px}
+.mo-adm h4{margin:0 0 6px;font:400 22px var(--display);text-transform:uppercase}
+.mo-adm p{font-size:14px;color:var(--muted);margin:0 0 8px}
+@media (prefers-reduced-motion:reduce){#mo-splash{display:none}.mo-jj::before,.mo-jj::after,.mo-vic .sh,.mo-cf{display:none}.mo-jj *,.mo-vic *{animation:none!important}}
 </style>
 <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
@@ -620,6 +675,7 @@ nav.menu{order:2}
 <div class="matchday" id="matchday" hidden><div class="wrap"><span class="lbl" id="md-lbl">Jour de match</span><div class="items" id="md-items"></div></div></div>
 
 <main>
+<div id="mo-zone"></div>
 <section class="hero" id="accueil">
   <img class="bg" src="assets/temps-mort.jpg" alt="">
   <div class="wrap">
@@ -1726,6 +1782,86 @@ function initLive(pin, joueurs){
   const box = document.getElementById('next');
   if (box) new MutationObserver(() => habiller()).observe(box, { childList: true });
   habiller();
+})();
+</script>
+<script>
+(function(){
+  const LIVE_ON = false, GRATUIT = ["A|2026-12-05"];
+  const q = new URLSearchParams(location.search).get('vivant');
+  try { if (q === 'test') localStorage.setItem('pav-viv-test', '1'); if (q === 'off') localStorage.removeItem('pav-viv-test'); } catch (e) {}
+  let test = false; try { test = localStorage.getItem('pav-viv-test') === '1'; } catch (e) {}
+  window.vivantTest = on => { try { on ? localStorage.setItem('pav-viv-test', '1') : localStorage.removeItem('pav-viv-test'); sessionStorage.removeItem('pav-splash'); } catch (e) {} location.reload(); };
+  const actif = LIVE_ON || test;
+  const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const reduit = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isApp = document.documentElement.classList.contains('app');
+  if (actif) {
+    /* 1. écran d'ouverture : une fois par ouverture de l'appli */
+    let deja = false; try { deja = sessionStorage.getItem('pav-splash') === '1'; sessionStorage.setItem('pav-splash', '1'); } catch (e) {}
+    if (!deja && !reduit && (isApp || test) && !/#direct/.test(location.hash)) {
+      const sp = document.createElement('div'); sp.id = 'mo-splash'; sp.setAttribute('aria-hidden', 'true');
+      sp.innerHTML = '<div class="gl"></div><img src="assets/pav.png" alt=""><div class="ln"></div><b>PAV FUTSAL</b><small>PONT-À-VENDIN</small>';
+      document.body.appendChild(sp);
+      const go = () => { sp.classList.add('out'); setTimeout(() => sp.remove(), 650); };
+      setTimeout(go, 1500); sp.addEventListener('click', go);
+    }
+    const zone = document.getElementById('mo-zone');
+    const all = typeof matchs !== 'undefined' ? matchs : [];
+    const now = new Date(), memeJ = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+    const J = ['DIMANCHE','LUNDI','MARDI','MERCREDI','JEUDI','VENDREDI','SAMEDI'], M = ['JANVIER','FÉVRIER','MARS','AVRIL','MAI','JUIN','JUILLET','AOÛT','SEPTEMBRE','OCTOBRE','NOVEMBRE','DÉCEMBRE'];
+    const lg = n => typeof logoSrc === 'function' ? logoSrc(n) : 'assets/logos/fff.png';
+    const court = n => n.replace(/ (Futsal|FC|ES|US|CSA)\b.*$/, '');
+    const enDirect = () => typeof LIVE !== 'undefined' && LIVE && LIVE.key && LIVE.phase && LIVE.phase !== 'Avant-match';
+    const tag = t => t ? '<span class="mo-test">TEST</span>' : '';
+    /* 6. victoire : jusqu'au lendemain midi */
+    const midi = m => new Date(m.dt.getFullYear(), m.dt.getMonth(), m.dt.getDate() + 1, 12);
+    let vic = all.filter(m => (m.eq === 'A' || m.eq === 'B') && m.joue && m.sp > m.sa && now < midi(m)).sort((a, b) => b.dt - a.dt)[0], vicTest = false;
+    if (!vic && test) { vic = all.filter(m => (m.eq === 'A' || m.eq === 'B') && m.joue && m.sp > m.sa).sort((a, b) => b.dt - a.dt)[0]; vicTest = !!vic; }
+    /* 4. jour J : match A ou B aujourd'hui, pas encore commencé */
+    let jj = all.filter(m => (m.eq === 'A' || m.eq === 'B') && !m.joue && m.st !== 'FG' && m.comp !== 'Tournoi' && memeJ(m.dt, now) && now < m.dt).sort((a, b) => a.dt - b.dt)[0], jjTest = false;
+    if (!jj && test) { jj = all.filter(m => (m.eq === 'A' || m.eq === 'B') && !m.joue && m.st !== 'FG' && m.comp !== 'Tournoi' && now < m.dt).sort((a, b) => a.dt - b.dt)[0]; jjTest = !!jj; }
+    let h = '';
+    if (vic) {
+      const sc = vic.lieu === 'D' ? `PAV ${vic.eq} ${vic.sp} – ${vic.sa} ${E(court(vic.adv))}` : `${E(court(vic.adv))} ${vic.sa} – ${vic.sp} PAV ${vic.eq}`;
+      h += `<section class="mo-vic" id="mo-vic">${tag(vicTest)}<i class="sh"></i><small>${E(typeof compTxt === 'function' ? compTxt(vic) : vic.comp)}</small><h2>VICTOIRE 🔥</h2><span class="sc">${sc}</span></section>`;
+    }
+    if (jj && !enDirect()) {
+      const d = jj.dt, dom = jj.lieu === 'D';
+      const pav = `<div><img src="assets/pav.png" alt=""><span>PAV ${jj.eq}</span></div>`, adv = `<div><img src="${E(lg(jj.adv))}" alt=""><span>${E(court(jj.adv))}</span></div>`;
+      h += `<section class="mo-jj" id="mo-jj">${tag(jjTest)}<small>${J[d.getDay()]} ${d.getDate()} ${M[d.getMonth()]}</small><h2>C'est le<br>jour J !</h2>
+        <div class="vs">${dom ? pav : adv}<i>VS</i>${dom ? adv : pav}</div>
+        <div class="cd"><div><b id="mo-h">00</b><span>HEURES</span></div><div><b id="mo-m">00</b><span>MIN</span></div><div><b id="mo-s">00</b><span>SEC</span></div></div>
+        <div class="inf">Coup d'envoi ${E(jj.h.replace(':', 'h'))} · ${dom ? 'à domicile' : 'à l’extérieur'}${GRATUIT.includes(jj.eq + '|' + jj.d) ? ' · <em>Entrée gratuite</em>' : ''}</div></section>`;
+    }
+    if (zone && h) {
+      zone.innerHTML = h;
+      requestAnimationFrame(() => zone.querySelectorAll('.mo-jj,.mo-vic').forEach(x => x.classList.add('in')));
+      if (jj) {
+        const p2 = n => String(n).padStart(2, '0'); let prev = [];
+        const tick = () => { let s = Math.max(0, Math.floor((jj.dt - new Date()) / 1000)); const v = [Math.floor(s / 3600), Math.floor(s % 3600 / 60), s % 60];
+          ['mo-h', 'mo-m', 'mo-s'].forEach((id, i) => { const el = document.getElementById(id); if (!el) return; const t = p2(v[i]); if (el.textContent !== t) { el.textContent = t; if (prev.length) { el.classList.remove('tk'); void el.offsetWidth; el.classList.add('tk'); } } }); prev = v; };
+        tick(); setInterval(tick, 1000);
+      }
+      if (vic && !reduit) {
+        let vu = false; try { vu = sessionStorage.getItem('pav-cf') === '1'; sessionStorage.setItem('pav-cf', '1'); } catch (e) {}
+        if (!vu) setTimeout(() => { const C = ['#E3110A', '#FFD24A', '#fff', '#111']; for (let i = 0; i < 40; i++) { const c = document.createElement('i'); c.className = 'mo-cf';
+          c.style.cssText = `left:${Math.random() * 100}vw;background:${C[i % 4]};--x:${(Math.random() - .5) * 120}px;--r:${Math.random() * 720}deg;animation-duration:${2 + Math.random() * 1.6}s;animation-delay:${Math.random() * .8}s`;
+          document.body.appendChild(c); setTimeout(() => c.remove(), 4600); } }, 1700);
+      }
+    }
+  }
+  /* Espace dirigeants : interrupteur du mode test */
+  if (typeof initLive === 'function') {
+    const base = initLive;
+    initLive = function(pin, joueurs){
+      base(pin, joueurs);
+      const pan = document.querySelector('.live-panel'); if (!pan || pan.querySelector('.mo-adm')) return;
+      const box = document.createElement('div'); box.className = 'mo-adm'; pan.appendChild(box);
+      box.innerHTML = `<h4>✨ Appli vivante</h4><p>Écran d'ouverture, mode jour J, mode victoire. ${LIVE_ON ? '<b>En ligne</b> pour tout le monde.' : '<b>En test</b> : seuls les téléphones en mode test le voient.'}</p>
+        <button type="button" class="btn ghost" id="mo-t" style="width:100%">${test ? 'Désactiver le test sur ce téléphone' : 'Activer le test sur ce téléphone'}</button>`;
+      box.querySelector('#mo-t').onclick = () => window.vivantTest(!test);
+    };
+  }
 })();
 </script>
 </body>
