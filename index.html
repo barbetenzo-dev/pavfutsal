@@ -189,6 +189,59 @@ html.noel header.top .brand{position:relative}
 .tbl-card.an-vu tr.pav td:first-child::after{content:"";position:absolute;top:0;bottom:0;width:60%;left:-40%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.45),rgba(255,255,255,0));transform:skewX(-20deg);animation:anShine 1.1s ease-in-out both;animation-delay:calc(var(--i) * 60ms + .4s)}
 .tbl-card.an-vu tr.pav{position:relative}
 @media (prefers-reduced-motion:reduce){#count b.an-d,.an-s.an-chg,.live-buts span.an-new,.dot,#md-items b.num.an-chg,.next.an-in,.next.an-in *,.tbl-card.an-vu tbody tr,.tbl-card.an-vu tr.pav td::after{animation:none!important}.tbl-card:not(.an-vu) tbody tr{opacity:1}}
+
+/* ===== Direct : carte noire ===== */
+.next.fx-live{background:#111;color:#fff;border-top-color:var(--rouge)}
+.next.fx-live .tag:not(.red){background:#2a2424;color:#F3AD7E}
+.next.fx-live .team,.next.fx-live .when{color:#fff}
+.next.fx-live .when small{color:#B9B0AE}
+.next.fx-live .x{color:#5F5655}
+.next.fx-live .live-score{font-size:92px;color:#fff;letter-spacing:.02em}
+.next.fx-live .live-phase{color:#F3AD7E}
+.next.fx-live .live-buts{color:#fff}
+.next.fx-live .live-maj{color:#8d8584}
+.fx-foot{display:flex;justify-content:center;gap:8px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid #2a2424;font:700 14px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase;color:#B9B0AE}
+.fx-foot b{color:#fff;font:400 18px var(--display);letter-spacing:.02em}
+.fx-clap{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;background:#1c1717;border-radius:12px;padding:10px 12px;position:relative}
+.fx-clap button{border:0;border-radius:10px;background:var(--rouge);color:#fff;padding:12px 16px;font:700 16px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.fx-clap button:active{transform:scale(.92)}
+.fx-clap span{text-align:right;font:600 12px/1.2 var(--body);color:#B9B0AE}
+.fx-clap span b{display:block;font:400 24px/1 var(--display);color:#fff}
+.fx-hand{position:absolute;left:30px;bottom:30px;font-size:26px;pointer-events:none;animation:fxHand 1s ease-out forwards}
+@keyframes fxHand{to{transform:translate(var(--x),-120px) scale(1.4);opacity:0}}
+/* ===== Célébration du but ===== */
+#fx-but{position:fixed;inset:0;z-index:1000;background:#0b0b0b;color:#fff;text-align:center;clip-path:inset(100% 0 0 0);transition:clip-path .5s cubic-bezier(.7,0,.3,1);cursor:pointer}
+#fx-but.on{clip-path:inset(0 0 0 0)}
+#fx-but.off{clip-path:inset(0 0 100% 0)}
+#fx-but .gl{position:absolute;left:50%;top:45%;width:150vmin;height:150vmin;margin:-75vmin 0 0 -75vmin;border-radius:50%;background:radial-gradient(circle,rgba(227,17,10,.38),rgba(227,17,10,0) 62%);transform:scale(.4);opacity:0;transition:transform 1.2s ease-out .3s,opacity 1.2s ease-out .3s}
+#fx-but.on .gl{transform:none;opacity:1}
+#fx-but .bl{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);transition:transform .45s ease-in,opacity .45s ease-in}
+#fx-but.sort .bl{transform:translateY(-80%) scale(.45);opacity:0}
+#fx-but .lg{width:96px;opacity:0;transform:scale(.7);transition:all .6s cubic-bezier(.2,.8,.2,1) .35s}
+#fx-but.on .lg{opacity:1;transform:none}
+#fx-but .lab{margin-top:26px;font:700 18px var(--cond);text-transform:uppercase;letter-spacing:.32em;color:var(--rouge);opacity:0;transition:all .7s cubic-bezier(.2,.8,.2,1) .45s;letter-spacing:.8em}
+#fx-but.on .lab{opacity:1;letter-spacing:.32em}
+#fx-but .mask{overflow:hidden;height:136px;margin-top:4px}
+#fx-but .w{display:inline-block;font:400 136px/1 var(--display);letter-spacing:.04em;transform:translateY(105%);transition:transform .6s cubic-bezier(.2,.8,.2,1) .55s;color:transparent;background:linear-gradient(100deg,#fff 0%,#fff 42%,#ffb3ae 50%,#fff 58%,#fff 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text}
+#fx-but.on .w{transform:none;animation:fxSheen 1s ease-in-out 1.2s forwards}
+@keyframes fxSheen{to{background-position:0 0}}
+#fx-but .ln{width:150px;height:3px;background:var(--rouge);margin:22px auto 0;transform:scaleX(0);transition:transform .6s ease .8s}
+#fx-but.on .ln{transform:none}
+#fx-but .row{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:30px;font:400 80px/1 var(--display);opacity:0;transform:translateY(20px);transition:all .5s ease .95s}
+#fx-but.on .row{opacity:1;transform:none}
+#fx-but .row img{width:56px;height:56px;object-fit:contain}
+#fx-but .row i{font-style:normal;color:#4a4444;font-size:54px}
+#fx-but .slot{position:relative;display:inline-block;height:80px;width:46px;overflow:hidden}
+#fx-but .slot b{position:absolute;left:0;right:0;font-weight:400;transition:transform .45s cubic-bezier(.7,0,.3,1) 1.5s,color .8s ease 2s}
+#fx-but .slot b.n2{top:80px;color:var(--rouge)}
+#fx-but.on .slot b{transform:translateY(-80px)}
+#fx-but.on .slot b.n2{color:#fff}
+#fx-but .nm{display:flex;justify-content:center;gap:96px;margin-top:12px;font:700 13px var(--cond);letter-spacing:.2em;color:#8d8584;opacity:0;transition:opacity .4s ease 1.1s}
+#fx-but.on .nm{opacity:1}
+#fx-but .club{position:absolute;left:0;right:0;bottom:calc(36px + env(safe-area-inset-bottom,0px));font:700 12px var(--cond);letter-spacing:.34em;color:#4a4444}
+.next.fx-flash{animation:fxFlash .9s ease-out}
+@keyframes fxFlash{0%{box-shadow:0 0 0 0 rgba(227,17,10,0)}30%{box-shadow:0 0 0 6px rgba(227,17,10,1)}100%{box-shadow:0 18px 40px rgba(0,0,0,.35)}}
+@media (prefers-reduced-motion:reduce){.fx-hand{display:none}#fx-but,#fx-but *{transition:none!important;animation:none!important}}
 </style>
 <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
@@ -356,6 +409,7 @@ section.block.alt{background:var(--surface)}
 .lv-but select{width:100%;font:600 15px/1.2 var(--body);padding:9px 4px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
 .lv-but input{width:100%;font:600 15px/1.2 var(--body);padding:9px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
 .lv-but button{width:34px;height:34px;border-radius:50%;border:0;background:var(--surface-2);color:var(--fg);font:700 18px/1 var(--body);cursor:pointer}
+.lv-but .lv-ann{width:auto;height:34px;border-radius:6px;padding:0 9px;font:700 12px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase;background:#fde7e5;color:#B3120C}
 .lv-empty{font-size:14px;color:var(--muted);margin:0}
 .lv-advn{font:600 15px/1.2 var(--body);color:var(--muted);padding:9px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lv-cartbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
@@ -1067,8 +1121,9 @@ function classementProvisoire(){
 async function chargerLive(){
   if (!apiOk()) return;
   try {
-    const r = await fetch(LIVE_API + '?t=' + Date.now(), { cache: 'no-store' });
+    const r = await fetch(LIVE_API + '?t=' + Date.now() + (window.pavVuParams ? window.pavVuParams() : ''), { cache: 'no-store' });
     const j = await r.json();
+    if (window.pavLiveExtra) try { window.pavLiveExtra(j); } catch (e) {}
     const nv = (j && j.live) || {};
     const chg = appliquerResultats(j && j.resultats);
     if (chg || JSON.stringify(nv) !== JSON.stringify(LIVE)) { LIVE = nv; renderLive(); if (chg) { renderCal(); } }
@@ -1153,9 +1208,9 @@ function initLive(pin, joueurs){
     const m = matchs.find(x => keyOf(x) === etat.key);
     $('#lv-match').value = etat.key; $('#lv-pav').textContent = etat.buts.length;
     const lb = $('#lv-buts');
-    lb.innerHTML = etat.buts.length ? etat.buts.map((b, i) => `<div class="lv-but"><b>${i+1}</b><input type="text" id="lv-bn-${i}" data-i="${i}" data-f="n" placeholder="Nom du buteur" aria-label="Buteur du but ${i+1}"><select id="lv-bm-${i}" data-i="${i}" data-f="m" aria-label="Minute du but ${i+1}"><option value="">Min.</option>${Array.from({length:40},(_,k)=>`<option value="${k+1}">${k+1}’</option>`).join('')}</select><button type="button" data-del="${i}" aria-label="Supprimer le but ${i+1}">×</button></div>`).join('') : '<p class="lv-empty">Appuie sur + côté PAV à chaque but, puis indique le buteur.</p>';
+    lb.innerHTML = etat.buts.length ? etat.buts.map((b, i) => `<div class="lv-but"><b>${i+1}</b><input type="text" id="lv-bn-${i}" data-i="${i}" data-f="n" placeholder="Nom du buteur" aria-label="Buteur du but ${i+1}"><select id="lv-bm-${i}" data-i="${i}" data-f="m" aria-label="Minute du but ${i+1}"><option value="">Min.</option>${Array.from({length:40},(_,k)=>`<option value="${k+1}">${k+1}’</option>`).join('')}</select><button type="button" class="lv-ann" data-ann="${i}" aria-label="But annulé, prévenir les supporters">Annulé</button><button type="button" data-del="${i}" aria-label="Supprimer le but ${i+1}">×</button></div>`).join('') : '<p class="lv-empty">Appuie sur + côté PAV à chaque but, puis indique le buteur.</p>';
     etat.buts.forEach((b, i) => { $('#lv-bn-'+i).value = b.n; $('#lv-bm-'+i).value = b.m; });
-    $('#lv-butsadv').innerHTML = etat.butsAdv.length ? etat.butsAdv.map((b, i) => `<div class="lv-but adv"><b>${i+1}</b><span class="lv-advn">But adverse</span><select id="lv-am-${i}" data-ai="${i}" aria-label="Minute du but adverse ${i+1}"><option value="">Min.</option>${Array.from({length:40},(_,k)=>`<option value="${k+1}">${k+1}’</option>`).join('')}</select><button type="button" data-adel="${i}" aria-label="Supprimer le but adverse ${i+1}">×</button></div>`).join('') : '<p class="lv-empty">Appuie sur + côté adversaire à chaque but encaissé, puis choisis la minute.</p>';
+    $('#lv-butsadv').innerHTML = etat.butsAdv.length ? etat.butsAdv.map((b, i) => `<div class="lv-but adv"><b>${i+1}</b><span class="lv-advn">But adverse</span><select id="lv-am-${i}" data-ai="${i}" aria-label="Minute du but adverse ${i+1}"><option value="">Min.</option>${Array.from({length:40},(_,k)=>`<option value="${k+1}">${k+1}’</option>`).join('')}</select><button type="button" class="lv-ann" data-aann="${i}" aria-label="But adverse annulé, prévenir les supporters">Annulé</button><button type="button" data-adel="${i}" aria-label="Supprimer le but adverse ${i+1}">×</button></div>`).join('') : '<p class="lv-empty">Appuie sur + côté adversaire à chaque but encaissé, puis choisis la minute.</p>';
     etat.butsAdv.forEach((b, i) => { $('#lv-am-'+i).value = b.m; });
     $('#lv-cartons').innerHTML = etat.cartons.map((c, i) => `<div class="lv-but carte"><b><i class="carte-ic ${c.c}"></i></b>${c.e === 'pav' ? `<input type="text" id="lv-cn-${i}" data-ci="${i}" data-cf="n" list="lv-jl" placeholder="Joueur du PAV" aria-label="Joueur averti">` : `<span class="lv-advn">${esc(m.adv)}</span>`}<select id="lv-cm-${i}" data-ci="${i}" data-cf="m" aria-label="Minute du carton"><option value="">Min.</option>${Array.from({length:40},(_,k)=>`<option value="${k+1}">${k+1}’</option>`).join('')}</select><button type="button" data-cdel="${i}" aria-label="Supprimer le carton">×</button></div>`).join('');
     etat.cartons.forEach((c, i) => { const n = $('#lv-cn-'+i); if (n) n.value = c.n; $('#lv-cm-'+i).value = c.m; });
@@ -1176,6 +1231,13 @@ function initLive(pin, joueurs){
     if (ca) { const [eq, c] = ca.dataset.carte.split('|'); etat.cartons.push({ e: eq, c, n: '', m: '' }); sync(); return; }
     const cdel = e.target.closest('button[data-cdel]');
     if (cdel) { etat.cartons.splice(Number(cdel.dataset.cdel), 1); sync(); return; }
+    const ann = e.target.closest('button[data-ann],button[data-aann]');
+    if (ann) {
+      const adv = ann.dataset.aann != null;
+      if (!confirm(adv ? 'But adverse annulé ? Il sera retiré et les supporters recevront une notif « But annulé ».' : 'But du PAV annulé ? Il sera retiré et les supporters recevront une notif « But annulé ».')) return;
+      if (adv) etat.butsAdv.splice(Number(ann.dataset.aann), 1); else etat.buts.splice(Number(ann.dataset.ann), 1);
+      etat.annule = adv ? 'adv' : 'pav'; sync(); const pb = $('#lv-pub'); if (pb) pb.click(); return;
+    }
     const adel = e.target.closest('button[data-adel]');
     if (adel) { etat.butsAdv.splice(Number(adel.dataset.adel), 1); sync(); return; }
     const del = e.target.closest('button[data-del]');
@@ -1203,7 +1265,7 @@ function initLive(pin, joueurs){
     } catch (err) { msg('Pas de connexion. Réessaie dans un instant.'); }
     $('#lv-pub').disabled = $('#lv-stop').disabled = false;
   };
-  $('#lv-pub').addEventListener('click', () => publier({ ...infoMatch(etat.key), key: etat.key, pav: etat.buts.length, adv: etat.butsAdv.length, buts: etat.buts.map(b => ({ n: b.n.trim(), m: b.m.trim() })), butsAdv: etat.butsAdv.map(b => ({ m: b.m })), cartons: etat.cartons.map(c => ({ e: c.e, c: c.c, n: c.e === 'pav' ? c.n.trim() : '', m: c.m })), phase: etat.phase }));
+  $('#lv-pub').addEventListener('click', () => publier({ ...infoMatch(etat.key), key: etat.key, pav: etat.buts.length, adv: etat.butsAdv.length, buts: etat.buts.map(b => ({ n: b.n.trim(), m: b.m.trim() })), butsAdv: etat.butsAdv.map(b => ({ m: b.m })), cartons: etat.cartons.map(c => ({ e: c.e, c: c.c, n: c.e === 'pav' ? c.n.trim() : '', m: c.m })), phase: etat.phase, annule: (() => { const x = etat.annule || ''; etat.annule = ''; return x; })() }));
   $('#lv-stop').addEventListener('click', () => publier({}));
 }
 </script>
@@ -1578,6 +1640,84 @@ function initLive(pin, joueurs){
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { card.classList.add('an-vu'); io.disconnect(); } }), { threshold: .25 });
     io.observe(card);
   });
+})();
+</script>
+<script>
+(function(){
+  const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let pid = ''; try { pid = localStorage.getItem('pav-pid') || ''; if (!pid) { pid = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(36).padStart(2, '0')).join('').replace(/[^a-z0-9]/g, '').slice(0, 20); localStorage.setItem('pav-pid', pid); } } catch (e) {}
+  const enCours = () => typeof LIVE !== 'undefined' && LIVE && LIVE.key && LIVE.phase && LIVE.phase !== 'Terminé' && typeof liveMatch === 'function' && liveMatch();
+  const admin = () => !!document.querySelector('.live-panel #lv-pub');
+  let VUS = 0, CLAPS = 0, attente = 0, minuteur = null;
+  window.pavVuParams = () => enCours() && pid ? '&k=' + encodeURIComponent(LIVE.key) + '&vu=' + pid : '';
+  window.pavLiveExtra = j => { if (j && typeof j.vus === 'number') VUS = j.vus; if (j && typeof j.claps === 'number') CLAPS = Math.max(CLAPS, j.claps + attente); maj(); };
+  const envoyerClaps = async () => {
+    minuteur = null; const n = attente; if (!n || !enCours()) return; attente = 0;
+    try { const r = await (await fetch(LIVE_API, { method: 'POST', body: JSON.stringify({ action: 'clap', k: LIVE.key, n: Math.min(60, n) }) })).json(); if (r && r.ok) CLAPS = Math.max(CLAPS, r.claps); } catch (e) {}
+    maj();
+  };
+  const fmt = n => n.toLocaleString('fr-FR').replace(/ /g, ' ');
+  function maj(){
+    const v = document.getElementById('fx-vu'); if (v) v.textContent = fmt(Math.max(1, VUS));
+    const c = document.getElementById('fx-cl'); if (c) c.textContent = fmt(CLAPS);
+  }
+  /* carte noire + compteur + applaudissements */
+  function habiller(){
+    const box = document.getElementById('next'); if (!box) return;
+    const live = !!box.querySelector('.live-score');
+    const vivant = live && enCours();
+    box.classList.toggle('fx-live', live);
+    if (vivant && !box.querySelector('.fx-foot')) {
+      box.insertAdjacentHTML('beforeend', `<div class="fx-foot">👀 <b id="fx-vu">${fmt(Math.max(1, VUS))}</b> supporters en direct</div>
+        <div class="fx-clap"><button type="button" id="fx-cb">👏 Allez PAV !</button><span><b id="fx-cl">${fmt(CLAPS)}</b>applaudissements</span></div>`);
+      const b = box.querySelector('#fx-cb'), zone = box.querySelector('.fx-clap');
+      b.addEventListener('click', () => {
+        attente++; CLAPS++; maj();
+        const h = document.createElement('span'); h.className = 'fx-hand'; h.textContent = Math.random() < .2 ? '🔥' : '👏';
+        h.style.setProperty('--x', ((Math.random() - .5) * 80) + 'px'); zone.appendChild(h); setTimeout(() => h.remove(), 1000);
+        if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
+        if (attente >= 60) envoyerClaps(); else if (!minuteur) minuteur = setTimeout(envoyerClaps, 3000);
+      });
+    }
+    celebrer();
+  }
+  /* célébration du but */
+  let enCoursFx = false;
+  function celebrer(){
+    if (!enCours()) return;
+    const key = LIVE.key, n = Number(LIVE.pav) || 0;
+    let rec = null; try { rec = JSON.parse(localStorage.getItem('pav-celeb') || 'null'); } catch (e) {}
+    const recent = LIVE.maj && (Date.now() - new Date(LIVE.maj).getTime()) < 5 * 60000;
+    const avant = rec && rec.key === key ? rec.n : (recent ? n - 1 : n);
+    try { localStorage.setItem('pav-celeb', JSON.stringify({ key, n })); } catch (e) {}
+    if (n > avant && recent && !admin() && !enCoursFx) jouer(avant, n);
+  }
+  function jouer(a, n){
+    enCoursFx = true;
+    const m = typeof matchs !== 'undefined' ? matchs.find(x => keyOf(x) === LIVE.key) : null;
+    const dom = !m || m.lieu === 'D', adv = Number(LIVE.adv) || 0;
+    const advLogo = m && typeof logoSrc === 'function' ? logoSrc(m.adv) : 'assets/logos/fff.png';
+    const advNom = m ? m.adv.replace(/ (Futsal|FC|ES|US|CSA)\b.*$/, '') : '';
+    const b = (LIVE.buts || [])[n - 1] || {};
+    const lab = [b.m ? b.m + "'" : '', LIVE.phase].filter(Boolean).join(' · ');
+    const slot = `<span class="slot"><b>${a}</b><b class="n2">${n}</b></span>`;
+    const g = `<img src="assets/pav.png" alt="">`, d = `<img src="${E(advLogo)}" alt="">`;
+    const ov = document.createElement('div'); ov.id = 'fx-but'; ov.setAttribute('role', 'alert'); ov.setAttribute('aria-label', 'But du PAV');
+    ov.innerHTML = `<div class="gl"></div><div class="bl"><img class="lg" src="assets/pav.png" alt=""><div class="lab">${E(lab)}</div><div class="mask"><span class="w">BUT</span></div><div class="ln"></div>
+      <div class="row">${dom ? g + slot + '<i>–</i>' + adv + d : d + adv + '<i>–</i>' + slot + g}</div><div class="nm"><span>${dom ? 'PAV' : E(advNom)}</span><span>${dom ? E(advNom) : 'PAV'}</span></div></div>
+      <div class="club">PONT-À-VENDIN FUTSAL</div>`;
+    document.body.appendChild(ov);
+    if (navigator.vibrate) try { navigator.vibrate([60, 80, 60]); } catch (e) {}
+    let fini = false;
+    const fin = () => { if (fini) return; fini = true; ov.classList.add('sort'); setTimeout(() => ov.classList.add('off'), 250);
+      setTimeout(() => { ov.remove(); enCoursFx = false; const bx = document.getElementById('next'); if (bx) { bx.classList.remove('fx-flash'); void bx.offsetWidth; bx.classList.add('fx-flash'); } }, 800); };
+    requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('on')));
+    ov.addEventListener('click', fin);
+    setTimeout(fin, 3600);
+  }
+  const box = document.getElementById('next');
+  if (box) new MutationObserver(() => habiller()).observe(box, { childList: true });
+  habiller();
 })();
 </script>
 </body>
