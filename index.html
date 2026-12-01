@@ -29,6 +29,44 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsTeam", "name": "Pont-à-Vendin Futsal", "alternateName": ["PAV Futsal", "PAV"], "sport": "Futsal", "url": "https://pavfutsal.fr/", "logo": "https://pavfutsal.fr/assets/pav.png", "image": "https://pavfutsal.fr/assets/equipe-a.jpg", "address": {"@type": "PostalAddress", "addressLocality": "Pont-à-Vendin", "postalCode": "62880", "addressRegion": "Hauts-de-France", "addressCountry": "FR"}, "memberOf": {"@type": "SportsOrganization", "name": "Ligue des Hauts-de-France de Football"}, "sameAs": ["https://www.facebook.com/profile.php?id=61572698814286", "https://www.instagram.com/pavfutsal/"], "location": {"@type": "SportsActivityLocation", "name": "Halle des Sports Séverin Blanc", "address": {"@type": "PostalAddress", "streetAddress": "Rue Arthur Thomas", "addressLocality": "Pont-à-Vendin", "postalCode": "62880", "addressCountry": "FR"}}}</script>
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* ===== Prono test ===== */
+.pr-sec{padding-block:24px 4px}
+.pr-card{max-width:620px;margin:0 auto;background:var(--surface);color:var(--fg);border-top:6px solid #7a3fd1;box-shadow:0 14px 34px rgba(0,0,0,.12);padding:18px 18px 16px}
+.pr-k{display:inline-block;font:700 13px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;padding:6px 9px;border-radius:4px;background:#7a3fd1;color:#fff}
+.pr-k.l{background:#efeaf8;color:#5a2fa3;margin-left:6px}
+.pr-t{font:400 28px/1.05 var(--display);text-transform:uppercase;margin:12px 0 4px}
+.pr-s{font-size:15px;line-height:1.4;color:var(--muted);margin:0}
+.pr-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:16px 0 12px}
+.pr-tm{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.pr-tm img{width:50px;height:50px;object-fit:contain}
+.pr-tm span{font:700 15px/1.1 var(--cond);letter-spacing:.04em;text-transform:uppercase;text-align:center}
+.pr-stp{display:flex;align-items:center;gap:8px}
+.pr-stp button{width:42px;height:42px;border-radius:50%;border:0;background:var(--bg);color:var(--fg);font:700 24px/1 var(--body);cursor:pointer;touch-action:manipulation}
+.pr-stp output{font:400 48px/1 var(--display);min-width:38px;text-align:center}
+.pr-sep{font:400 34px var(--display);color:var(--line)}
+.pr-btn{display:block;width:100%;margin-top:12px;border:0;border-radius:10px;background:#7a3fd1;color:#fff;padding:15px;font:700 19px var(--cond);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-align:center}
+.pr-btn[disabled]{opacity:.6}
+.pr-btn.ghost{background:var(--surface);color:#7a3fd1;border:2px solid #d9c9f5}
+.pr-note{font:500 13px/1.35 var(--body);color:var(--muted);text-align:center;margin:10px 0 0}
+.pr-mine{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f6f1ff;border:2px solid #d9c9f5;border-radius:12px;padding:12px 14px;margin-top:14px}
+.pr-mine span{font:600 15px var(--body);color:#5a2fa3}.pr-mine b{font:400 24px var(--display);color:#161212;text-transform:uppercase}
+.pr-bars{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.pr-bar{display:grid;grid-template-columns:130px 1fr 44px;align-items:center;gap:8px;font:700 14px var(--cond);letter-spacing:.04em;text-transform:uppercase}
+.pr-bar div{height:12px;border-radius:6px;background:var(--bg);overflow:hidden}.pr-bar div i{display:block;height:100%;background:#7a3fd1}
+.pr-bar em{font-style:normal;text-align:right}
+.pr-fact{display:flex;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font:600 14px var(--body);color:var(--muted)}
+.pr-fact b{color:var(--fg)}
+.pr-fin{margin-top:14px;background:#161212;color:#fff;border-radius:12px;padding:14px 16px}
+.pr-fin .h{font:700 13px var(--cond);letter-spacing:.12em;color:#F3AD7E}
+.pr-fin .n{font:400 24px/1.15 var(--display);margin-top:6px;text-transform:uppercase}
+.pr-fin .p{font:500 15px var(--body);color:#ddd;margin-top:4px}
+.pr-adm{margin-top:18px;border-top:3px solid #7a3fd1;padding-top:12px}
+.pr-adm h4{margin:0 0 6px;font:400 22px var(--display);text-transform:uppercase}
+.pr-adm p{font-size:14px;color:var(--muted);margin:0 0 8px}
+.pr-adm .big{font:400 40px/1 var(--display);color:#7a3fd1}
+.pr-adm .prev{background:var(--bg);border-radius:8px;padding:10px 12px;font-size:14px;margin:8px 0}
+.pr-adm .prev b{display:block;font:700 12px var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+
 /* ===== Noël ===== */
 html.noel header.top,html.noel .tabbar{background:#0f2a1a}
 html.noel body::before{background:#0f2a1a}
@@ -469,6 +507,7 @@ nav.menu{order:2}
   </div>
 </section>
 
+<section class="pr-sec" id="prono" hidden><div class="wrap"><div class="pr-card" id="pr-card" aria-live="polite"></div></div></section>
 <section class="nl-sec" id="programme" hidden><div class="wrap" id="nl-wrap"></div></section>
 <section class="block" id="calendrier">
   <div class="wrap">
@@ -1192,6 +1231,115 @@ function initLive(pin, joueurs){
     bNot.disabled = false;
   });
   majNotif();
+})();
+</script>
+<script>
+(function(){
+  const KEYS = ["A|2026-12-05"], NOTIF = {"titre": "🔮 Pronostique PAV – Barlin !", "texte": "Quel score samedi en coupe ? Donne ton prono dans l’appli, juste pour le fun 👉", "lien": "#prono"};
+  const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const isApp = document.documentElement.classList.contains('app');
+  const sec = document.getElementById('prono'), card = document.getElementById('pr-card');
+  const all = typeof matchs !== 'undefined' ? matchs : [];
+  const auj = new Date();
+  const m = all.find(x => KEYS.includes(x.eq + '|' + x.d) && auj < new Date(x.dt.getFullYear(), x.dt.getMonth(), x.dt.getDate() + 1, 12));
+  let pid = ''; try { pid = localStorage.getItem('pav-pid') || ''; if (!pid) { pid = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(36).padStart(2, '0')).join('').replace(/[^a-z0-9]/g, '').slice(0, 20); localStorage.setItem('pav-pid', pid); } } catch (e) {}
+  if (m && sec && card) {
+    const KEY = m.eq + '|' + m.d, LS = 'pav-prono-' + KEY, dom = m.lieu === 'D';
+    const lg = n => typeof logoSrc === 'function' ? logoSrc(n) : 'assets/logos/fff.png';
+    const advCourt = m.adv.replace(/ (Futsal|FC|ES|US|CSA)\b.*$/, '');
+    const J = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+    let S = null, mien = null, edit = false, saisie = { pav: 0, adv: 0 };
+    try { mien = JSON.parse(localStorage.getItem(LS) || 'null'); } catch (e) {}
+    const ouvertLocal = () => new Date() < m.dt;
+    const finalScore = () => {
+      if (m.joue) return { pav: m.sp, adv: m.sa };
+      if (typeof LIVE !== 'undefined' && LIVE && LIVE.key === KEY && LIVE.phase === 'Terminé') return { pav: +LIVE.pav, adv: +LIVE.adv };
+      return null;
+    };
+    const aff = (p, a) => dom ? `PAV ${p}-${a} ${E(advCourt)}` : `${E(advCourt)} ${a}-${p} PAV`;
+    const head = `<span class="pr-k">🔮 Prono</span><span class="pr-k l">Pour le fun</span>`;
+    const bars = () => !S ? '' : `<div class="pr-bars">
+      <div class="pr-bar"><span>Victoire PAV</span><div><i style="width:${S.pct.v}%"></i></div><em>${S.pct.v}%</em></div>
+      <div class="pr-bar"><span>Match nul</span><div><i style="width:${S.pct.n}%"></i></div><em>${S.pct.n}%</em></div>
+      <div class="pr-bar"><span>Victoire ${E(advCourt)}</span><div><i style="width:${S.pct.d}%"></i></div><em>${S.pct.d}%</em></div></div>
+      ${S.top ? `<div class="pr-fact"><span>Score le plus joué</span><b>${aff(...S.top.split('-'))}</b></div>` : ''}`;
+    const render = () => {
+      sec.hidden = false;
+      const fin = finalScore();
+      if (!isApp) {
+        card.innerHTML = `${head}<div class="pr-t">Pronostique ${E(dom ? 'PAV – ' + advCourt : advCourt + ' – PAV')}<br>dans l'appli !</div><p class="pr-s">Installe l'appli du club (gratuit, 30 secondes) pour donner ton prono sur le match de ${J[m.dt.getDay()]}.</p><button type="button" class="pr-btn" id="pr-inst">📲 Installer l'appli</button><p class="pr-note">iPhone : Partager › Sur l'écran d'accueil</p>`;
+        const b = document.getElementById('pr-inst'); if (b) b.onclick = () => { const x = document.getElementById('app-install'); if (x && !x.hidden) x.click(); else window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        return;
+      }
+      if (fin) {
+        const ok = mien && mien.pav === fin.pav && mien.adv === fin.adv;
+        const res = fin.pav > fin.adv ? 'v' : fin.pav < fin.adv ? 'd' : 'n';
+        const lab = { v: 'la victoire du PAV', n: 'le match nul', d: 'la victoire de ' + advCourt }[res];
+        card.innerHTML = `${head}<div class="pr-t">Le verdict</div>
+          <div class="pr-fin"><div class="h">SCORE FINAL</div><div class="n">${aff(fin.pav, fin.adv)}</div>
+          <div class="p">${mien ? (ok ? '🎯 Score exact ! Bien vu !' : `Tu avais dit ${aff(mien.pav, mien.adv)}`) : 'Tu n’avais pas pronostiqué ce match.'}</div>
+          ${S ? `<div class="p">${S.pct[res]}% des pronostiqueurs avaient vu ${E(lab)}.</div>` : ''}</div>`;
+        return;
+      }
+      if (ouvertLocal() && (!mien || edit)) {
+        const st = (k) => `<div class="pr-stp"><button type="button" data-k="${k}" data-d="-1" aria-label="moins">−</button><output id="pr-${k}">${saisie[k]}</output><button type="button" data-k="${k}" data-d="1" aria-label="plus">+</button></div>`;
+        const tPav = `<div class="pr-tm"><img src="assets/pav.png" alt=""><span>PAV</span>${st('pav')}</div>`;
+        const tAdv = `<div class="pr-tm"><img src="${lg(m.adv)}" alt=""><span>${E(advCourt)}</span>${st('adv')}</div>`;
+        card.innerHTML = `${head}<div class="pr-t">Ton prono pour ${J[m.dt.getDay()]} ?</div><p class="pr-s">${E(typeof compTxt === 'function' ? compTxt(m) : m.comp)} · ${m.h ? m.h.replace(':', 'h') : ''}</p>
+          <div class="pr-score">${dom ? tPav : tAdv}<span class="pr-sep">–</span>${dom ? tAdv : tPav}</div>
+          <button type="button" class="pr-btn" id="pr-ok">Valider mon prono</button>
+          <p class="pr-note">Modifiable jusqu'au coup d'envoi · juste pour le fun, pas de classement</p><p class="pr-note" id="pr-msg"></p>`;
+        card.querySelectorAll('.pr-stp button').forEach(b => b.onclick = () => { const k = b.dataset.k; saisie[k] = Math.max(0, Math.min(30, saisie[k] + +b.dataset.d)); document.getElementById('pr-' + k).textContent = saisie[k]; });
+        document.getElementById('pr-ok').onclick = envoyer;
+        return;
+      }
+      card.innerHTML = `${head}<div class="pr-t">${ouvertLocal() ? 'C’est noté !' : 'Pronos fermés'}</div>
+        ${mien ? `<div class="pr-mine"><span>Ton prono</span><b>${aff(mien.pav, mien.adv)}</b></div>` : `<p class="pr-s">Le match a commencé, les pronos sont fermés.</p>`}
+        ${bars()}
+        ${ouvertLocal() ? '<button type="button" class="pr-btn ghost" id="pr-mod">Modifier mon prono</button>' : ''}`;
+      const b = document.getElementById('pr-mod'); if (b) b.onclick = () => { edit = true; saisie = { pav: mien.pav, adv: mien.adv }; render(); };
+    };
+    async function envoyer(ev) {
+      ev.target.disabled = true; const msg = document.getElementById('pr-msg');
+      try {
+        const r = await (await fetch(LIVE_API, { method: 'POST', body: JSON.stringify({ action: 'prono', key: KEY, id: pid, pav: saisie.pav, adv: saisie.adv }) })).json();
+        if (r && r.ok) { S = r; mien = { pav: saisie.pav, adv: saisie.adv }; try { localStorage.setItem(LS, JSON.stringify(mien)); } catch (e) {} edit = false; render(); return; }
+        msg.textContent = r && r.error === 'ferme' ? 'Les pronos sont fermés pour ce match.' : 'Oups, ça n’a pas marché. Réessaie dans un instant.';
+      } catch (e) { msg.textContent = 'Pas de connexion. Réessaie dans un instant.'; }
+      ev.target.disabled = false;
+    }
+    async function charger() {
+      if (typeof LIVE_API === 'undefined') return;
+      try { const r = await (await fetch(LIVE_API + '?prono=' + encodeURIComponent(KEY) + '&id=' + (isApp ? pid : '') + '&t=' + Date.now(), { cache: 'no-store' })).json();
+        if (r && r.ok) { const first = sec.hidden; S = r; if (r.mien && isApp) { mien = r.mien; try { localStorage.setItem(LS, JSON.stringify(mien)); } catch (e) {} } if (!edit) render(); if (first && location.hash === '#prono') setTimeout(() => sec.scrollIntoView({ block: 'start' }), 300); } } catch (e) {}
+    }
+    charger(); // le bloc n'apparaît que si le script du club répond (nouvelle version déployée)
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && !edit) charger(); });
+  }
+
+  /* ----- Espace dirigeants ----- */
+  if (typeof initLive === 'function') {
+    const base = initLive;
+    initLive = function(pin, joueurs){
+      base(pin, joueurs);
+      const pan = document.querySelector('.live-panel'); if (!pan || pan.querySelector('.pr-adm')) return;
+      const box = document.createElement('div'); box.className = 'pr-adm'; pan.appendChild(box);
+      const post = async c => { try { return await (await fetch(LIVE_API, { method: 'POST', body: JSON.stringify(Object.assign({ pin }, c)) })).json(); } catch (e) { return null; } };
+      box.innerHTML = '<h4>🔮 Prono test</h4><p>Chargement…</p>';
+      post({ action: 'prono_stats' }).then(r => {
+        const l = r && r.ok ? r.matchs : null;
+        box.innerHTML = `<h4>🔮 Prono test</h4>${l ? l.map(x => `<p><span class="big">${x.n}</span> participant${x.n > 1 ? 's' : ''} · ${E(x.key.split('|')[1].split('-').reverse().join('/'))}${x.ouvert ? ' · ouvert' : ' · fermé'}</p>`).join('') : '<p>Compteur indisponible (script à mettre à jour ?).</p>'}
+          <div class="prev"><b>Notif du prono</b>${E(NOTIF.titre)}<br>${E(NOTIF.texte)}</div>
+          <button type="button" class="pr-btn" id="pa-notif">📣 Envoyer la notif à tous</button><p id="pa-msg"></p>`;
+        box.querySelector('#pa-notif').onclick = async ev => {
+          if (!confirm('Envoyer la notif du prono à tous les abonnés ?')) return;
+          ev.target.disabled = true; const r2 = await post({ action: 'notif', titre: NOTIF.titre, texte: NOTIF.texte, lien: NOTIF.lien });
+          box.querySelector('#pa-msg').textContent = r2 && r2.ok ? `✅ Notif envoyée à ${r2.n} téléphone${r2.n > 1 ? 's' : ''}.` : '❌ Échec de l’envoi.';
+          ev.target.disabled = false;
+        };
+      });
+    };
+  }
 })();
 </script>
 <script>
