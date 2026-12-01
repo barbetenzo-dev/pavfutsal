@@ -1376,6 +1376,10 @@ function initLive(pin, joueurs){
   const all = typeof matchs !== 'undefined' ? matchs : [];
   const auj = new Date();
   const m = all.find(x => KEYS.includes(x.eq + '|' + x.d) && auj < new Date(x.dt.getFullYear(), x.dt.getMonth(), x.dt.getDate() + 1, 12));
+  const qp = new URLSearchParams(location.search).get('prono');
+  try { if (qp === 'test') localStorage.setItem('pav-prono-test', '1'); if (qp === 'off') localStorage.removeItem('pav-prono-test'); } catch (e) {}
+  let ptest = false; try { ptest = localStorage.getItem('pav-prono-test') === '1'; } catch (e) {}
+  window.pronoTest = on => { try { on ? localStorage.setItem('pav-prono-test', '1') : localStorage.removeItem('pav-prono-test'); } catch (e) {} location.reload(); };
   let pid = ''; try { pid = localStorage.getItem('pav-pid') || ''; if (!pid) { pid = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(36).padStart(2, '0')).join('').replace(/[^a-z0-9]/g, '').slice(0, 20); localStorage.setItem('pav-pid', pid); } } catch (e) {}
   if (m && sec && card) {
     const KEY = m.eq + '|' + m.d, LS = 'pav-prono-' + KEY, dom = m.lieu === 'D';
@@ -1467,16 +1471,17 @@ function initLive(pin, joueurs){
       }
       ev.target.disabled = true;
       try {
-        const r = await (await fetch(LIVE_API, { method: 'POST', body: JSON.stringify({ action: 'prono', key: KEY, id: pid, nom: nomTxt(j), pav: saisie.pav, adv: saisie.adv }) })).json();
+        const r = await (await fetch(LIVE_API, { method: 'POST', body: JSON.stringify({ action: 'prono', key: KEY, id: pid, nom: nomTxt(j), pav: saisie.pav, adv: saisie.adv, test: ptest }) })).json();
         if (r && r.ok) { joueur = j; chNom = false; try { localStorage.setItem('pav-joueur', JSON.stringify(j)); } catch (e) {} S = r; mien = { pav: saisie.pav, adv: saisie.adv }; try { localStorage.setItem(LS, JSON.stringify(mien)); } catch (e) {} edit = false; render('ok'); return; }
         msg.textContent = r && r.error === 'ferme' ? 'Les pronos sont fermés pour ce match.' : r && r.error === 'nom' ? 'Ce prénom n’est pas accepté, essaie avec ton vrai prénom.' : 'Oups, ça n’a pas marché. Réessaie dans un instant.';
       } catch (e) { msg.textContent = 'Pas de connexion. Réessaie dans un instant.'; }
       ev.target.disabled = false;
     }
+    window.pronoRecharger = () => charger();
     async function charger() {
       if (typeof LIVE_API === 'undefined') return;
       try { const r = await (await fetch(LIVE_API + '?prono=' + encodeURIComponent(KEY) + '&id=' + (isApp ? pid : '') + '&t=' + Date.now(), { cache: 'no-store' })).json();
-        if (r && r.ok) { const first = sec.hidden; S = r; if (r.mien && isApp) { mien = r.mien; try { localStorage.setItem(LS, JSON.stringify(mien)); } catch (e) {} } if (!edit) render(); if (first && location.hash === '#prono') setTimeout(() => sec.scrollIntoView({ block: 'start' }), 300); } } catch (e) {}
+        if (r && r.ok && (r.actif || ptest)) { const first = sec.hidden; S = r; if (r.mien && isApp) { mien = r.mien; try { localStorage.setItem(LS, JSON.stringify(mien)); } catch (e) {} } if (!edit) render(); if (first && location.hash === '#prono') setTimeout(() => sec.scrollIntoView({ block: 'start' }), 300); } } catch (e) {}
     }
     charger(); // le bloc n'apparaît que si le script du club répond (nouvelle version déployée)
     document.addEventListener('visibilitychange', () => { if (!document.hidden && !edit) charger(); });
@@ -1494,12 +1499,16 @@ function initLive(pin, joueurs){
       post({ action: 'prono_stats' }).then(r => {
         const l = r && r.ok ? r.matchs : null;
         box.innerHTML = `<h4>🔮 Prono test</h4>${l ? l.map(x => `<p><span class="big">${x.n}</span> participant${x.n > 1 ? 's' : ''} · ${E(x.key.split('|')[1].split('-').reverse().join('/'))}${x.ouvert ? ' · ouvert' : ' · fermé'}</p>${x.noms && x.noms.length ? `<p style="font-size:13px">Derniers : ${x.noms.map(E).join(', ')}</p>` : ''}`).join('') : '<p>Compteur indisponible (script à mettre à jour ?).</p>'}
+          <p>${r && r.actif ? '<b>Prono en ligne</b> pour tout le monde.' : '<b>Prono caché</b> : les supporters ne le voient pas encore.'}</p>
+          <button type="button" class="pr-btn ghost" id="pa-test">${ptest ? 'Ne plus afficher le prono sur ce téléphone' : 'Voir le prono sur ce téléphone (test)'}</button>
           <div class="prev"><b>Notif du prono</b>${E(NOTIF.titre)}<br>${E(NOTIF.texte)}</div>
-          <button type="button" class="pr-btn" id="pa-notif">📣 Envoyer la notif à tous</button><p id="pa-msg"></p>`;
+          <button type="button" class="pr-btn" id="pa-notif">${r && r.actif ? '📣 Renvoyer la notif à tous' : '🚀 Lancer le prono + envoyer la notif'}</button><p id="pa-msg"></p>`;
+        box.querySelector('#pa-test').onclick = () => window.pronoTest(!ptest);
         box.querySelector('#pa-notif').onclick = async ev => {
-          if (!confirm('Envoyer la notif du prono à tous les abonnés ?')) return;
-          ev.target.disabled = true; const r2 = await post({ action: 'notif', titre: NOTIF.titre, texte: NOTIF.texte, lien: NOTIF.lien });
-          box.querySelector('#pa-msg').textContent = r2 && r2.ok ? `✅ Notif envoyée à ${r2.n} téléphone${r2.n > 1 ? 's' : ''}.` : '❌ Échec de l’envoi.';
+          if (!confirm(r && r.actif ? 'Renvoyer la notif du prono à tous les abonnés ?' : 'Afficher le prono pour tout le monde et envoyer la notif maintenant ?')) return;
+          ev.target.disabled = true; const r2 = await post({ action: 'prono_lancer', titre: NOTIF.titre, texte: NOTIF.texte });
+          box.querySelector('#pa-msg').textContent = r2 && r2.ok ? `✅ Prono en ligne · notif envoyée à ${r2.n} téléphone${r2.n > 1 ? 's' : ''}.` : '❌ Échec (script à mettre à jour ?).';
+          if (r2 && r2.ok) { ev.target.textContent = '📣 Renvoyer la notif à tous'; if (window.pronoRecharger) window.pronoRecharger(); }
           ev.target.disabled = false;
         };
       });
