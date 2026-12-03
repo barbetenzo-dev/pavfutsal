@@ -227,6 +227,19 @@ html.noel header.top .brand{position:relative}
 .mo-adm h4{margin:0 0 6px;font:400 22px var(--display);text-transform:uppercase}
 .mo-adm p{font-size:14px;color:var(--muted);margin:0 0 8px}
 @media (prefers-reduced-motion:reduce){#mo-splash{display:none}.mo-jj::before,.mo-jj::after,.mo-vic .sh,.mo-cf{display:none}.mo-jj *,.mo-vic *{animation:none!important}}
+
+.nf-adm{margin-top:18px;border-top:3px solid var(--red,#E3110A);padding-top:12px}
+.nf-adm h4{margin:0 0 6px;font:400 22px var(--display);text-transform:uppercase}
+.nf-adm label{display:block;font:700 12px var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:10px 0 4px}
+.nf-adm input,.nf-adm textarea,.nf-adm select{width:100%;box-sizing:border-box;border:1px solid var(--line,#ddd);border-radius:8px;padding:10px;font:500 16px var(--body,inherit);background:var(--bg);color:var(--fg)}
+.nf-adm textarea{min-height:84px;resize:vertical}
+.nf-adm small{display:block;text-align:right;color:var(--muted);font-size:12px;margin-top:2px}
+.nf-prev{display:flex;gap:10px;background:#f2f2f4;color:#111;border-radius:14px;padding:10px 12px;margin-top:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.nf-prev img{width:36px;height:36px;border-radius:8px;flex:none}
+.nf-prev b{display:block;font:700 15px/1.2 system-ui,sans-serif}.nf-prev span{font:400 14px/1.3 system-ui,sans-serif;color:#333}
+.nf-btn{display:block;width:100%;margin-top:10px;border:0;border-radius:8px;background:var(--red,#E3110A);color:#fff;padding:13px;font:700 16px var(--cond);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.nf-btn[disabled]{opacity:.6}
+.nf-adm p{font-size:14px;color:var(--muted);margin:8px 0 0}
 </style>
 <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
@@ -1675,6 +1688,39 @@ function initLive(pin, joueurs){
   };
   const box = document.getElementById('next'); if (box) new MutationObserver(direct).observe(box, { childList: true });
   direct();
+})();
+</script>
+<script>
+(function(){
+  if (typeof initLive !== 'function') return;
+  const TITRE = "\u26bd Demain soir, PAV \u2013 Barlin !", TEXTE = "Coupe Hauts-de-France \u00b7 samedi 18h00 \u00e0 la salle S\u00e9verin Blanc. Entr\u00e9e gratuite, places limit\u00e9es : viens t\u00f4t ! \ud83d\udd34\u26aa\ufe0f";
+  const base = initLive;
+  initLive = function(pin, joueurs){
+    base(pin, joueurs);
+    const pan = document.querySelector('.live-panel'); if (!pan || pan.querySelector('.nf-adm')) return;
+    const box = document.createElement('div'); box.className = 'nf-adm'; pan.appendChild(box);
+    box.innerHTML = `<h4>📣 Envoyer une notif</h4>
+      <label for="nf-t">Titre</label><input id="nf-t" maxlength="80">
+      <label for="nf-x">Texte</label><textarea id="nf-x" maxlength="200"></textarea><small id="nf-n"></small>
+      <label for="nf-l">Ouvre l'appli sur</label>
+      <select id="nf-l"><option value="#accueil">L'accueil (prochain match)</option><option value="#calendrier">Le calendrier</option><option value="#programme">Le programme du mois</option><option value="#classements">Les classements</option></select>
+      <div class="nf-prev"><img src="assets/pav.png" alt=""><div><b id="nf-pt"></b><span id="nf-px"></span></div></div>
+      <button type="button" class="nf-btn" id="nf-go">📣 Envoyer à tous les abonnés</button>
+      <p id="nf-msg"></p>`;
+    const t = box.querySelector('#nf-t'), x = box.querySelector('#nf-x'), l = box.querySelector('#nf-l');
+    t.value = TITRE; x.value = TEXTE;
+    const maj = () => { box.querySelector('#nf-pt').textContent = t.value; box.querySelector('#nf-px').textContent = x.value; box.querySelector('#nf-n').textContent = x.value.length + ' / 200'; };
+    t.oninput = x.oninput = maj; maj();
+    box.querySelector('#nf-go').onclick = async ev => {
+      if (!t.value.trim()) { box.querySelector('#nf-msg').textContent = 'Il faut un titre.'; return; }
+      if (!confirm('Envoyer cette notif à tous les abonnés ?\n\n' + t.value + '\n' + x.value)) return;
+      ev.target.disabled = true; const msg = box.querySelector('#nf-msg'); msg.textContent = 'Envoi…';
+      try { const r = await (await fetch(LIVE_API, { method: 'POST', body: JSON.stringify({ pin, action: 'notif', titre: t.value.trim(), texte: x.value.trim(), lien: l.value }) })).json();
+        msg.textContent = r && r.ok ? `✅ Notif envoyée à ${r.n} téléphone${r.n > 1 ? 's' : ''}.` : (r && r.error === 'pin' ? '❌ Code refusé.' : '❌ Échec : le nouveau script Google n’est peut-être pas déployé.'); }
+      catch (e) { msg.textContent = '❌ Échec de l’envoi.'; }
+      ev.target.disabled = false;
+    };
+  };
 })();
 </script>
 </body>
