@@ -240,6 +240,35 @@ html.noel header.top .brand{position:relative}
 .nf-btn{display:block;width:100%;margin-top:10px;border:0;border-radius:8px;background:var(--red,#E3110A);color:#fff;padding:13px;font:700 16px var(--cond);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
 .nf-btn[disabled]{opacity:.6}
 .nf-adm p{font-size:14px;color:var(--muted);margin:8px 0 0}
+
+/* Score final : animation plein écran à la 1re ouverture après un match */
+#fx-fin{position:fixed;inset:0;z-index:1001;background:#0b0b0b;color:#fff;text-align:center;clip-path:inset(100% 0 0 0);transition:clip-path .5s cubic-bezier(.7,0,.3,1);cursor:pointer}
+#fx-fin.on{clip-path:inset(0 0 0 0)}#fx-fin.off{clip-path:inset(0 0 100% 0)}
+#fx-fin .gl{position:absolute;left:50%;top:45%;width:150vmin;height:150vmin;margin:-75vmin 0 0 -75vmin;border-radius:50%;background:radial-gradient(circle,rgba(227,17,10,.38),rgba(227,17,10,0) 62%);transform:scale(.4);opacity:0;transition:transform 1.2s ease-out .3s,opacity 1.2s ease-out .3s}
+#fx-fin.nv .gl{background:radial-gradient(circle,rgba(255,255,255,.12),rgba(255,255,255,0) 62%)}
+#fx-fin.on .gl{transform:none;opacity:1}
+#fx-fin .bl{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);transition:transform .45s ease-in,opacity .45s ease-in}
+#fx-fin.sort .bl{transform:translateY(-80%) scale(.45);opacity:0}
+#fx-fin .lg{width:88px;opacity:0;transform:scale(.7);transition:all .6s cubic-bezier(.2,.8,.2,1) .35s}
+#fx-fin.on .lg{opacity:1;transform:none}
+#fx-fin .lab{margin-top:22px;padding:0 12px;font:700 14px var(--cond);text-transform:uppercase;color:var(--rouge);opacity:0;transition:all .7s cubic-bezier(.2,.8,.2,1) .45s;letter-spacing:.7em}
+#fx-fin.on .lab{opacity:1;letter-spacing:.22em}
+#fx-fin .mask{overflow:hidden;height:var(--fz);margin-top:6px}
+#fx-fin .w{display:inline-block;font:400 var(--fz)/1 var(--display);letter-spacing:.03em;transform:translateY(105%);transition:transform .6s cubic-bezier(.2,.8,.2,1) .55s;color:transparent;background:linear-gradient(100deg,#fff 0%,#fff 42%,#ffb3ae 50%,#fff 58%,#fff 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text}
+#fx-fin.on .w{transform:none;animation:fxSheen 1s ease-in-out 1.3s forwards}
+#fx-fin .ln{width:150px;height:3px;background:var(--rouge);margin:20px auto 0;transform:scaleX(0);transition:transform .6s ease .8s}
+#fx-fin.on .ln{transform:none}
+#fx-fin .row{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:28px;font:400 80px/1 var(--display);opacity:0;transform:translateY(20px);transition:all .5s ease .95s}
+#fx-fin.on .row{opacity:1;transform:none}
+#fx-fin .row img{width:56px;height:56px;object-fit:contain}
+#fx-fin .row i{font-style:normal;color:#4a4444;font-size:54px}
+#fx-fin .row b{font-weight:400;min-width:46px;display:inline-block}
+#fx-fin .nm{display:flex;justify-content:center;gap:96px;margin-top:12px;font:700 13px var(--cond);letter-spacing:.2em;color:#8d8584;opacity:0;transition:opacity .4s ease 1.1s;text-transform:uppercase}
+#fx-fin.on .nm{opacity:1}
+#fx-fin .q{display:inline-block;margin-top:26px;padding:8px 16px;border:2px solid var(--rouge);border-radius:999px;font:700 15px var(--cond);letter-spacing:.18em;text-transform:uppercase;opacity:0;transform:scale(.6);transition:all .45s cubic-bezier(.2,1.4,.4,1) 2.1s}
+#fx-fin.on .q{opacity:1;transform:none}
+#fx-fin .club{position:absolute;left:0;right:0;bottom:calc(36px + env(safe-area-inset-bottom,0px));font:700 12px var(--cond);letter-spacing:.34em;color:#4a4444}
+@media (prefers-reduced-motion:reduce){#fx-fin,#fx-fin *{transition:none!important;animation:none!important}}
 </style>
 <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
@@ -1721,6 +1750,79 @@ function initLive(pin, joueurs){
       ev.target.disabled = false;
     };
   };
+})();
+</script>
+
+<script>
+/* Score final : une fois par téléphone et par match, à la 1re ouverture de l'appli après le match (jusqu'au surlendemain 0h) */
+(function(){
+  const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const q = new URLSearchParams(location.search).get('final');
+  let vus = []; try { vus = JSON.parse(localStorage.getItem('pav-final') || '[]'); } catch (e) {}
+  if (q === 'reset') { vus = []; try { localStorage.removeItem('pav-final'); } catch (e) {} }
+  let joue = false;
+  function cherche(){
+    if (typeof matchs === 'undefined') return null;
+    const now = new Date();
+    const lim = m => new Date(m.dt.getFullYear(), m.dt.getMonth(), m.dt.getDate() + 2);
+    const L = typeof LIVE !== 'undefined' ? LIVE : null;
+    const c = matchs.filter(m => (m.eq === 'A' || m.eq === 'B') && m.st !== 'FG' && now >= m.dt && now < lim(m)).sort((a, b) => b.dt - a.dt);
+    for (const m of c) {
+      const k = keyOf(m);
+      if (L && L.key === k && L.phase === 'Terminé' && Number.isInteger(+L.pav) && Number.isInteger(+L.adv)) return { m, k, p: +L.pav, a: +L.adv };
+      if (m.joue && m.sp != null && m.sa != null) return { m, k, p: m.sp, a: m.sa };
+      if (L && L.key === k && L.phase && L.phase !== 'Terminé') return null; // match encore en cours
+    }
+    return null;
+  }
+  function essai(){
+    if (joue) return;
+    if (document.hidden || document.getElementById('fx-but') || document.getElementById('mo-splash')) return;
+    const r = cherche(); if (!r || vus.includes(r.k)) return;
+    joue = true; vus.push(r.k); vus = vus.slice(-20);
+    try { localStorage.setItem('pav-final', JSON.stringify(vus)); } catch (e) {}
+    jouer(r);
+  }
+  function jouer({ m, p, a }){
+    const dom = m.lieu === 'D', court = m.adv.replace(/ (Futsal|FC|ES|US|CSA)\b.*$/, '');
+    const issue = p > a ? 'VICTOIRE' : (p === a && !/coupe/i.test(m.comp)) ? 'MATCH NUL' : 'SCORE FINAL';
+    const fz = issue.length > 9 ? 70 : issue.length > 7 ? 84 : 96;
+    const advLogo = typeof logoSrc === 'function' ? logoSrc(m.adv) : 'assets/logos/fff.png';
+    const g = `<img src="assets/pav.png" alt="">`, d = `<img src="${E(advLogo)}" alt="">`;
+    const sp = `<b data-n="${p}">0</b>`, sa = `<b data-n="${a}">0</b>`;
+    const comp = typeof compTxt === 'function' ? compTxt(m) : m.comp;
+    let qual = '';
+    const t = String(m.j || '').match(/(\d+)/);
+    if (p > a && /coupe/i.test(m.comp) && t) qual = `<div class="q">Qualifiés pour le ${+t[1] + 1}e tour</div>`;
+    const ov = document.createElement('div'); ov.id = 'fx-fin'; ov.setAttribute('role', 'alert'); ov.setAttribute('aria-label', 'Score final');
+    if (p <= a) ov.classList.add('nv');
+    ov.style.setProperty('--fz', fz + 'px');
+    ov.innerHTML = `<div class="gl"></div><div class="bl"><img class="lg" src="assets/pav.png" alt=""><div class="lab">${E(comp)}</div><div class="mask"><span class="w">${issue}</span></div><div class="ln"></div>
+      <div class="row">${dom ? g + sp + '<i>–</i>' + sa + d : d + sa + '<i>–</i>' + sp + g}</div><div class="nm"><span>${dom ? 'PAV ' + m.eq : E(court)}</span><span>${dom ? E(court) : 'PAV ' + m.eq}</span></div>${qual}</div>
+      <div class="club">PONT-À-VENDIN FUTSAL</div>`;
+    document.body.appendChild(ov);
+    if (p > a && navigator.vibrate) try { navigator.vibrate([60, 80, 60]); } catch (e) {}
+    setTimeout(() => ov.querySelectorAll('.row b').forEach(b => {
+      const n = +b.dataset.n; if (!n) return; let i = 0;
+      const pas = Math.max(90, 700 / n); const it = setInterval(() => { i++; b.textContent = i; if (i >= n) clearInterval(it); }, pas);
+    }), 1150);
+    let fini = false;
+    const fin = () => { if (fini) return; fini = true; ov.classList.add('sort'); setTimeout(() => ov.classList.add('off'), 250); setTimeout(() => ov.remove(), 800); };
+    requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('on')));
+    ov.addEventListener('click', fin);
+    setTimeout(fin, qual ? 5200 : 4600);
+  }
+  if (q === 'test') {
+    window.addEventListener('load', () => setTimeout(() => {
+      const m = (typeof matchs !== 'undefined' ? matchs : []).filter(x => x.eq === 'A' && x.joue).sort((a, b) => b.dt - a.dt)[0];
+      if (m) { joue = true; jouer({ m, p: m.sp, a: m.sa }); }
+    }, 2200));
+    return;
+  }
+  const t0 = Date.now();
+  const iv = setInterval(() => { essai(); if (joue || Date.now() - t0 > 120000) clearInterval(iv); }, 1500);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { setTimeout(essai, 1800); } });
+  setInterval(essai, 20000);
 })();
 </script>
 </body>
