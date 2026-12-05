@@ -774,8 +774,9 @@ const MATCHS = [
 ["U13-U14","2026-11-22","16:00","Challenge U13-U14","J5","D","Lille Vieux Futsal A",5,13],
 ["B","2026-11-26","20:00","ID1","J6","D","Amiens Étouvie Futsal",3,0,"F"], // forfait adverse, PAV B déclaré vainqueur 3-0
 ["A","2026-11-28","18:30","R2","J6","E","Hautmont FC",7,2],
-["A","2026-12-05","18:00","Coupe Hauts-de-France","Tour 4","D","Barlin Futsal C."],
+["A","2026-12-05","18:00","Coupe Hauts-de-France","Tour 4","D","Barlin Futsal C.",8,4],
 ["B","2026-12-09","20:45","ID1","J7","E","Amiens Pigeonnier ES"],
+["U13-U14","2026-12-13","09:30","Challenge U13-U14","J6","E","Mouvaux Futsal C. 4"],
 ["B","2026-12-17","20:00","ID1","J8","D","Doullens CSA"],
 ["A","2026-12-19","18:00","R2","J8","D","Wingles Futsal",null,null,"FG"],
 ["U13-U14","2026-12-19","","Tournoi","","D","Tournoi U13-U14 du PAV"],
@@ -889,7 +890,7 @@ const CLASSEMENT_ID1 = [[1,"Doullens CSA",5,"+57",15,"up"],[2,"Noyelles-Godault 
 /* ============================================= */
 
 const $ = s => document.querySelector(s);
-const LOGOS = [["pont-à-vendin","pav"],["marivaux","amiens-marivaux"],["barlin","barlin"],["cagny","cagny"],["cayeux","cayeux"],["compiègne","compiegne"],["doullens","doullens"],["lens futsal","lens"],["maubeuge","maubeuge"],["nogent","nogent"],["noyelles","noyelles"],["pigeonnier","pigeonnier"],["redzone","redzone"],["sains","sains"],["saulve","stsaulve"],["wingles","wingles"],["petit terrain","lille-pt"],["bassée","labassee"],["grande-synthe","grande-synthe"],["noeux","noeux"],["douchy","douchy"],["lille futsal","lille-futsal"]];
+const LOGOS = [["pont-à-vendin","pav"],["mouvaux","mouvaux"],["marivaux","amiens-marivaux"],["barlin","barlin"],["cagny","cagny"],["cayeux","cayeux"],["compiègne","compiegne"],["doullens","doullens"],["lens futsal","lens"],["maubeuge","maubeuge"],["nogent","nogent"],["noyelles","noyelles"],["pigeonnier","pigeonnier"],["redzone","redzone"],["sains","sains"],["saulve","stsaulve"],["wingles","wingles"],["petit terrain","lille-pt"],["bassée","labassee"],["grande-synthe","grande-synthe"],["noeux","noeux"],["douchy","douchy"],["lille futsal","lille-futsal"]];
 function logoSrc(name){ const n = name.toLowerCase(); const hit = LOGOS.find(([k]) => n.includes(k)); return `assets/logos/${hit ? hit[1] : 'fff'}.png`; }
 function initiales(name){ return name.replace(/[^A-Za-zÀ-ÿ ]/g,'').split(' ').filter(w=>w.length>2).slice(0,2).map(w=>w[0]).join('').toUpperCase(); }
 function crest(name, cls='crest'){ const src = logoSrc(name); return src ? `<img class="${cls}" src="${src}" alt="">` : `<span class="${cls} mono" aria-hidden="true">${initiales(name)}</span>`; }
