@@ -1755,6 +1755,54 @@ function initLive(pin, joueurs){
 </script>
 
 <script>
+/* Espace dirigeants : score final des jeunes (pas de direct) -> notif à tous les abonnés */
+(function(){
+  if (typeof initLive !== 'function' || typeof MATCHS === 'undefined') return;
+  const base = initLive;
+  initLive = function(pin, joueurs){
+    base(pin, joueurs);
+    const pan = document.querySelector('.live-panel'); if (!pan || pan.querySelector('.sj-adm')) return;
+    const auj = new Date(); auj.setHours(0,0,0,0);
+    const iso = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    const min = new Date(auj); min.setDate(min.getDate() - 3);
+    const liste = MATCHS.filter(m => m[0] !== 'A' && m[0] !== 'B' && m[1] >= iso(min) && m[1] <= iso(auj) && !/tournoi/i.test(m[3]))
+      .sort((a, b) => b[1].localeCompare(a[1]));
+    const box = document.createElement('div'); box.className = 'nf-adm sj-adm'; pan.appendChild(box);
+    const fr = d => d.split('-').reverse().slice(0, 2).join('/');
+    if (!liste.length) { box.innerHTML = '<h4>🏁 Score final des jeunes</h4><p>Aucun match de jeunes ces 3 derniers jours.</p>'; return; }
+    box.innerHTML = `<h4>🏁 Score final des jeunes</h4>
+      <label for="sj-m">Match</label><select id="sj-m">${liste.map((m, i) => `<option value="${i}">${m[0]} · ${fr(m[1])} · ${m[5] === 'D' ? 'vs' : 'à'} ${String(m[6]).replace(/[<>&]/g, '')}</option>`).join('')}</select>
+      <div style="display:flex;gap:12px;align-items:end"><div style="flex:1"><label for="sj-p">Buts PAV</label><input id="sj-p" type="number" min="0" max="99" inputmode="numeric"></div><div style="flex:1"><label for="sj-a">Buts adversaire</label><input id="sj-a" type="number" min="0" max="99" inputmode="numeric"></div></div>
+      <div class="nf-prev"><img src="assets/pav.png" alt=""><div><b id="sj-pt"></b><span id="sj-px"></span></div></div>
+      <button type="button" class="nf-btn" id="sj-go">🏁 Envoyer le score final</button>
+      <p id="sj-msg"></p>`;
+    const sel = box.querySelector('#sj-m'), p = box.querySelector('#sj-p'), a = box.querySelector('#sj-a');
+    const notif = () => {
+      const m = liste[+sel.value], sp = p.value, sa = a.value, ok = sp !== '' && sa !== '';
+      const np = +sp, na = +sa;
+      const issue = !ok ? '' : np > na ? 'Victoire' : np < na ? 'Défaite' : 'Match nul';
+      const titre = '🏁 Score final ' + m[0] + (issue ? ' · ' + issue : '') + (ok && np > na ? ' ! 🔴⚪️' : '');
+      const score = ok ? `Pont-à-Vendin ${np} – ${na} ${m[6]}` : 'Entre le score…';
+      const texte = score + (m[5] === 'D' ? ' · à domicile' : ' · à l’extérieur') + ' · ' + m[3] + (m[4] ? ' ' + m[4] : '');
+      return { ok, titre, texte };
+    };
+    const maj = () => { const n = notif(); box.querySelector('#sj-pt').textContent = n.titre; box.querySelector('#sj-px').textContent = n.texte; };
+    sel.onchange = p.oninput = a.oninput = maj; maj();
+    box.querySelector('#sj-go').onclick = async ev => {
+      const n = notif(), msg = box.querySelector('#sj-msg');
+      if (!n.ok) { msg.textContent = 'Il faut les deux scores.'; return; }
+      if (!confirm('Envoyer cette notif à tous les abonnés ?\n\n' + n.titre + '\n' + n.texte)) return;
+      ev.target.disabled = true; msg.textContent = 'Envoi…';
+      try { const r = await (await fetch(LIVE_API, { method: 'POST', body: JSON.stringify({ pin, action: 'notif', titre: n.titre, texte: n.texte, lien: '#calendrier' }) })).json();
+        msg.textContent = r && r.ok ? `✅ Notif envoyée à ${r.n} téléphone${r.n > 1 ? 's' : ''}. Envoie-moi le score pour que je l’ajoute au calendrier de l’appli.` : (r && r.error === 'pin' ? '❌ Code refusé.' : '❌ Échec de l’envoi.'); }
+      catch (e) { msg.textContent = '❌ Échec de l’envoi.'; }
+      ev.target.disabled = false;
+    };
+  };
+})();
+</script>
+
+<script>
 /* Score final : une fois par téléphone et par match, à la 1re ouverture de l'appli après le match (jusqu'au surlendemain 0h) */
 (function(){
   const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
