@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PAV Privé</title>
+<meta name="apple-mobile-web-app-title" content="PAV Privé">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="/espace-prive/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/espace-prive/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/espace-prive/favicon.png">
+<meta name="theme-color" content="#111111">
+<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#111;color:#fff;font-family:Arial,sans-serif;text-align:center;padding:24px;box-sizing:border-box}img{width:120px;height:120px;border-radius:24px}a{display:inline-block;background:#C9A227;color:#111;font-weight:700;font-size:18px;padding:14px 22px;text-decoration:none}p{margin:0;max-width:340px;line-height:1.5;color:#CFCAC8}</style>
+</head>
+<body>
+<img src="/espace-prive/icon-192.png" alt="">
+<a id="go" href="https://script.google.com/macros/s/AKfycbx6rvabKeP0U4B1L87rDxXG6C-cPoLe4_0dZ0FUUsOMmPoEB00VrNKDoqQWa3lEkCyU/exec">Ouvrir l’espace privé</a>
+<p id="aide">Pour l’avoir sur ton téléphone : bouton Partager › « Sur l’écran d’accueil ».</p>
+<script>
+// Depuis l'icône de l'écran d'accueil (?go=1 ou mode appli), on ouvre l'espace privé tout de suite.
+if (window.navigator.standalone === true || /[?&]go=1/.test(location.search) || matchMedia('(display-mode: standalone)').matches) {
+  document.getElementById('aide').textContent = 'Ouverture…';
+  location.replace(document.getElementById('go').href);
+}
+</script>
+</body>
+</html>

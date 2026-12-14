@@ -1,5 +1,5 @@
-/* Service worker PAV Futsal – version c78b5d5a8c */
-const CACHE = 'pav-c78b5d5a8c';
+/* Service worker PAV Futsal – version e5p7r1v3a2 */
+const CACHE = 'pav-e5p7r1v3a2';
 const COEUR = ['/', '/index.html', '/manifest.webmanifest', '/assets/pav.png', '/icons/icon-192.png', '/icons/icon-512.png'];
 try {
 importScripts('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js', 'https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js');
@@ -16,6 +16,7 @@ self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
   const u = new URL(r.url);
   if (/script\.google(usercontent)?\.com$/.test(u.hostname) || u.hostname.endsWith('googleapis.com') && u.pathname.includes('fcm')) return;
+  if (u.origin === self.location.origin && u.pathname.indexOf('/espace-prive') === 0) return; // page de lancement de l'espace privé : jamais en cache
   if (r.mode === 'navigate') {   // pages : réseau d'abord, sinon la dernière version gardée
     e.respondWith(fetch(r).then(res => { const c = res.clone(); caches.open(CACHE).then(k => k.put('/index.html', c)); return res; })
       .catch(() => caches.match('/index.html')));
