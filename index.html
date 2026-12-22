@@ -780,6 +780,7 @@ const MATCHS = [
 ["B","2026-12-17","20:00","ID1","J8","D","Doullens CSA"],
 ["A","2026-12-19","18:00","R2","J8","D","Wingles Futsal",null,null,"FG"],
 ["U13-U14","2026-12-19","","Tournoi","","D","Tournoi U13-U14 du PAV"],
+["A","2027-01-02","","Amical","","E","Pont de la Deûle"], // match amical, horaire à définir
 ["B","2027-01-06","20:00","ID1","J9","E","Amiens Futsal Mariv.",null,null,"FG"],
 ["A","2027-01-09","18:00","R2","J9","E","Barlin Futsal C."],
 ["B","2027-01-21","20:30","ID1","J10","E","Sains-St-Fuscien ES"],
@@ -973,7 +974,7 @@ function row(m){
   let right = '';
   if (m.st==='FG') right = `<span class="pill FG">Forfait adverse</span>`;
   else if (r) right = `<span class="score num">${scoreTxt(m)}</span><span class="pill ${r}">${{V:'Victoire',N:'Nul',D:'Défaite'}[r]}</span>`;
-  else right = m.h ? `<span class="hour num">${m.h.replace(':','h')}</span>` : `<span class="pill FG">Journée</span>`;
+  else right = m.h ? `<span class="hour num">${m.h.replace(':','h')}</span>` : `<span class="pill FG">${m.comp==='Amical' ? 'Horaire à venir' : 'Journée'}</span>`;
   const opp = m.comp==='Tournoi' ? esc(m.adv) : (m.lieu==='D' ? `PAV ${m.eq==='U13-U14'?'':m.eq} – ${esc(m.adv)}` : `${esc(m.adv)} – PAV ${m.eq==='U13-U14'?'':m.eq}`).replace(/\s+–/,' –');
   return `<div class="m${RESUMES[m.eq+'|'+m.d] || friseDe(m) ?' has-recap':''}"><div class="d"><b class="num">${d.getDate()}</b><span>${MOIS[d.getMonth()]}</span></div>
     ${m.comp==='Tournoi' ? '<img class="crest" src="assets/logos/pav.png" alt="">' : crest(m.adv)}<div class="t"><div class="opp">${opp}</div><div class="meta"><span class="${m.eq==='A'?'team-a':''}">${LABEL[m.eq]}</span><span>${esc(compTxt(m))}</span><span>${m.lieu==='D'?'Domicile':'Extérieur'}</span>${m.st==='F'?'<span>Victoire par forfait</span>':''}</div></div>
@@ -1027,7 +1028,7 @@ function renderMatchday(){
   $('#md-items').innerHTML = today.map(m => {
     const nom = m.comp==='Tournoi' ? esc(m.adv) : (m.lieu==='D' ? `PAV ${m.eq} – ${esc(m.adv)}` : `${esc(m.adv)} – PAV ${m.eq}`);
     if (m === lm && LIVE.phase && LIVE.phase !== 'Avant-match') { const g = m.lieu==='D' ? `PAV ${m.eq}` : esc(m.adv), d = m.lieu==='D' ? esc(m.adv) : `PAV ${m.eq}`; return `<span>${g}<b class="num">${liveScoreTxt(m)}</b>${d} · ${esc(LIVE.phase)}${liveButs().length ? ' · ⚽ ' + liveButs().map(x => esc(x.n)).join(', ') : ''}</span>`; }
-    const quand = m.h ? `${m.h.replace(':','h')}` : 'Toute la journée';
+    const quand = m.h ? `${m.h.replace(':','h')}` : (m.comp==='Amical' ? 'Horaire à venir' : 'Toute la journée');
     return `<span>${nom} · ${quand} · ${m.lieu==='D' ? 'à domicile, venez nombreux !' : 'à l’extérieur'}</span>`;
   }).join('');
   $('#matchday').hidden = false;
