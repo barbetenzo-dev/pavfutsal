@@ -1724,13 +1724,21 @@ function initLive(pin, joueurs){
 <script>
 (function(){
   if (typeof initLive !== 'function') return;
-  const TITRE = "\u26bd Demain soir, PAV \u2013 Barlin !", TEXTE = "Coupe Hauts-de-France \u00b7 samedi 18h00 \u00e0 la salle S\u00e9verin Blanc. Entr\u00e9e gratuite, places limit\u00e9es : viens t\u00f4t ! \ud83d\udd34\u26aa\ufe0f";
+  // Notifs prêtes à l'emploi (boutons au-dessus du formulaire)
+  const PRESETS = [
+    { id: 'noel', btn: '🎄 Joyeux Noël', titre: "🎄 Joyeux Noël de la part du PAV !", texte: "Toute l'équipe du PAV Futsal vous souhaite de belles fêtes. Merci pour votre soutien cette saison ! 🔴⚪️", lien: '#accueil', du: '12-20', au: '12-27' },
+    { id: 'an', btn: '🎆 Bonne année', titre: "🎆 Bonne année 2027 !", texte: "Santé, bonheur et plein de victoires ! Reprise le samedi 9 janvier à Barlin. Allez le PAV ! 🔴⚪️", lien: '#calendrier', du: '12-28', au: '01-07' }
+  ];
+  const md = new Date().toISOString().slice(5, 10);
+  const auto = PRESETS.find(p => p.du <= p.au ? (md >= p.du && md <= p.au) : (md >= p.du || md <= p.au));
+  const TITRE = auto ? auto.titre : "", TEXTE = auto ? auto.texte : "";
   const base = initLive;
   initLive = function(pin, joueurs){
     base(pin, joueurs);
     const pan = document.querySelector('.live-panel'); if (!pan || pan.querySelector('.nf-adm')) return;
     const box = document.createElement('div'); box.className = 'nf-adm'; pan.appendChild(box);
     box.innerHTML = `<h4>📣 Envoyer une notif</h4>
+      <div class="nf-pre" style="display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px">${PRESETS.map(p => `<button type="button" data-pre="${p.id}" style="padding:8px 12px;border-radius:999px;border:2px solid #E3110A;background:#fff;color:#E3110A;font-weight:700;cursor:pointer">${p.btn}</button>`).join('')}</div>
       <label for="nf-t">Titre</label><input id="nf-t" maxlength="80">
       <label for="nf-x">Texte</label><textarea id="nf-x" maxlength="200"></textarea><small id="nf-n"></small>
       <label for="nf-l">Ouvre l'appli sur</label>
@@ -1739,7 +1747,8 @@ function initLive(pin, joueurs){
       <button type="button" class="nf-btn" id="nf-go">📣 Envoyer à tous les abonnés</button>
       <p id="nf-msg"></p>`;
     const t = box.querySelector('#nf-t'), x = box.querySelector('#nf-x'), l = box.querySelector('#nf-l');
-    t.value = TITRE; x.value = TEXTE;
+    t.value = TITRE; x.value = TEXTE; if (auto) l.value = auto.lien;
+    box.querySelectorAll('[data-pre]').forEach(b => b.onclick = () => { const p = PRESETS.find(q => q.id === b.dataset.pre); t.value = p.titre; x.value = p.texte; l.value = p.lien; maj(); });
     const maj = () => { box.querySelector('#nf-pt').textContent = t.value; box.querySelector('#nf-px').textContent = x.value; box.querySelector('#nf-n').textContent = x.value.length + ' / 200'; };
     t.oninput = x.oninput = maj; maj();
     box.querySelector('#nf-go').onclick = async ev => {
